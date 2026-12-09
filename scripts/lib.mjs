@@ -1,7 +1,7 @@
 // Shared drawing helpers for the profile HUD panels.
 // Every panel is self contained SVG: system monospace type, no external
 // resources, light and dark variants written from one palette table.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,7 +36,27 @@ export const PALETTES = {
 };
 
 export const MONO =
-  'ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
+  '"IBM Plex Mono", ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace';
+export const DISP = '"Saira", "IBM Plex Mono", ui-sans-serif, system-ui, sans-serif';
+
+// The site's own faces, subset to the glyphs the panels use and embedded as
+// data URIs so GitHub's image proxy needs no external fetch. OFL licenses for
+// both families sit beside the subsets in assets/fonts.
+let FONT_CSS;
+function fontCss() {
+  if (!FONT_CSS) {
+    const b64 = (f) => readFileSync(join(ROOT, "assets", "fonts", f)).toString("base64");
+    const face = (fam, w, file) =>
+      `@font-face { font-family: "${fam}"; font-weight: ${w}; src: url(data:font/woff2;base64,${b64(file)}) format("woff2"); }`;
+    FONT_CSS = [
+      face("IBM Plex Mono", "400", "IBMPlexMono-400.woff2"),
+      face("IBM Plex Mono", "600 800", "IBMPlexMono-600.woff2"),
+      face("Saira", "600", "Saira-600.woff2"),
+      face("Saira", "700 800", "Saira-700.woff2"),
+    ].join("\n    ");
+  }
+  return FONT_CSS;
+}
 
 export function esc(s) {
   return String(s)
@@ -49,7 +69,9 @@ export function esc(s) {
 export function baseStyle() {
   return `
   <style>
+    ${fontCss()}
     .mono { font-family: ${MONO}; }
+    .disp { font-family: ${DISP}; }
     .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hudDraw 1.2s cubic-bezier(.6,0,.2,1) forwards; }
     @keyframes hudDraw { to { stroke-dashoffset: 0; } }
     .rise { opacity: 0; animation: hudRise .7s cubic-bezier(.2,.7,.2,1) forwards; }
@@ -106,7 +128,7 @@ export function ticks(p, x, y, w, n = 60) {
 // Section tab: ghost numeral, accent label, path hint on the right.
 export function sectionTab(p, num, label, path, width) {
   return `
-  <text class="mono fade" x="40" y="54" font-size="44" fill="${p.ghost}" font-weight="bold">${esc(num)}</text>
+  <text class="disp fade" x="40" y="54" font-size="44" fill="${p.ghost}" font-weight="bold">${esc(num)}</text>
   ${micro(p, 112, 46, label, { fill: p.accent, size: 13, ls: 5 })}
   ${micro(p, width - 40, 46, path, { anchor: "end", fill: p.dim, size: 11, ls: 2 })}
   <line class="draw" x1="40" y1="64" x2="${width - 40}" y2="64" stroke="${p.line}" stroke-width="1"/>`;

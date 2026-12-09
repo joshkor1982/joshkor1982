@@ -18,7 +18,7 @@ writePanel("header", (p) => {
   <line class="draw d1" x1="40" y1="58" x2="${W - 40}" y2="58" stroke="${p.line}" stroke-width="1"/>
 
   <g class="rise d2">
-    <text class="mono" x="40" y="138" font-size="58" font-weight="bold" letter-spacing="2" fill="${p.ink}">JOSHUA MILLETT</text>
+    <text class="disp" x="40" y="138" font-size="58" font-weight="bold" letter-spacing="2" fill="${p.ink}">JOSHUA MILLETT</text>
   </g>
   <g class="fade d3">
     <text class="mono" x="40" y="172" font-size="16" letter-spacing="1" fill="${p.muted}">PLATFORM ENGINEER // DISCONNECTED + PARTNER + EDGE NETWORKS</text>
@@ -86,7 +86,7 @@ writePanel("operator", (p) => {
 // ---------------------------------------------------------------- library
 writePanel("library", (p) => {
   const stat = (x, n, label, cls) => `
-    <text class="mono rise ${cls}" x="${x}" y="168" font-size="64" font-weight="bold" fill="${p.ink}">${n}</text>
+    <text class="disp rise ${cls}" x="${x}" y="168" font-size="64" font-weight="bold" fill="${p.ink}">${n}</text>
     ${micro(p, x + 2, 194, label, { size: 11, ls: 3, cls: `fade ${cls}` })}`;
 
   // Abstract shelf: book spines of varied height, one accent spine.
