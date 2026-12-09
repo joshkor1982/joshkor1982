@@ -1,0 +1,31 @@
+<svg viewBox="0 0 1080 36" width="1080" height="36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="">
+
+  <style>
+    .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hudDraw 1.2s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes hudDraw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: hudRise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes hudRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade { opacity: 0; animation: hudFade .6s ease forwards; }
+    @keyframes hudFade { to { opacity: 1; } }
+    .blink { animation: hudBlink 1.6s steps(1) infinite; }
+    @keyframes hudBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+    .spin { animation: hudSpin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hudSpin { to { transform: rotate(360deg); } }
+    .pulse { animation: hudPulse 2.2s ease-in-out infinite; }
+    @keyframes hudPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .d1 { animation-delay: .15s } .d2 { animation-delay: .35s } .d3 { animation-delay: .55s }
+    .d4 { animation-delay: .75s } .d5 { animation-delay: .95s } .d6 { animation-delay: 1.15s }
+    .d7 { animation-delay: 1.35s } .d8 { animation-delay: 1.55s }
+    @media (prefers-reduced-motion: reduce) {
+      .draw, .rise, .fade, .blink, .spin, .pulse { animation: none; }
+      .draw { stroke-dashoffset: 0; }
+      .rise, .fade { opacity: 1; }
+      .pulse { opacity: .6; }
+    }
+  </style>
+
+  <path d="M 8 0 L 1072 0 L 1072 28 L 24 28 L 8 12 Z" fill="#10151c"/>
+  <path d="M 8 0 L 1072 0 L 1072 28 L 24 28 L 8 12 Z" fill="none" stroke="#242d38" stroke-width="1"/>
+  <path class="fade d2" d="M 8 12 L 24 28" stroke="#b8453f" stroke-width="2"/>
+  <path class="draw" d="M 1050 28 L 1072 28 L 1072 6" stroke="#e05549" stroke-width="2" fill="none"/>
+</svg>

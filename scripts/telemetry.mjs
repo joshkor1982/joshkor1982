@@ -94,8 +94,8 @@ writePanel("telemetry", (p) => {
     const frac = Math.min(value / gMax, 1);
     gauges += `
     <g class="fade d${i + 2}">
-      <path d="${arc(cx, cy, r, 225, 495)}" stroke="${p.ghost}" stroke-width="8" fill="none"/>
-      <path class="draw d${i + 2}" d="${arc(cx, cy, r, 225, 225 + 270 * frac)}" stroke="${p.accent}" stroke-width="8" stroke-linecap="butt" fill="none"/>
+      <path d="${arc(cx, cy, r, 225, 495)}" stroke="${p.ghost}" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path class="draw d${i + 2}" d="${arc(cx, cy, r, 225, 225 + 270 * frac)}" stroke="${p.accent}" stroke-width="7" stroke-linecap="round" fill="none"/>
       ${text(String(value), { x: cx, y: cy + 10, size: 30, family: "disp", fill: p.ink, anchor: "middle" })}
       ${micro(p, cx, cy + 92, label, { anchor: "middle", size: 10.5, ls: 2.5 })}
     </g>`;

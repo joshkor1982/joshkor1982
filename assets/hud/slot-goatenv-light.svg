@@ -1,0 +1,36 @@
+<svg viewBox="0 0 180 56" width="180" height="56" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GOATENV">
+
+  <style>
+    .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hudDraw 1.2s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes hudDraw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: hudRise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes hudRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade { opacity: 0; animation: hudFade .6s ease forwards; }
+    @keyframes hudFade { to { opacity: 1; } }
+    .blink { animation: hudBlink 1.6s steps(1) infinite; }
+    @keyframes hudBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+    .spin { animation: hudSpin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hudSpin { to { transform: rotate(360deg); } }
+    .pulse { animation: hudPulse 2.2s ease-in-out infinite; }
+    @keyframes hudPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .d1 { animation-delay: .15s } .d2 { animation-delay: .35s } .d3 { animation-delay: .55s }
+    .d4 { animation-delay: .75s } .d5 { animation-delay: .95s } .d6 { animation-delay: 1.15s }
+    .d7 { animation-delay: 1.35s } .d8 { animation-delay: 1.55s }
+    @media (prefers-reduced-motion: reduce) {
+      .draw, .rise, .fade, .blink, .spin, .pulse { animation: none; }
+      .draw { stroke-dashoffset: 0; }
+      .rise, .fade { opacity: 1; }
+      .pulse { opacity: .6; }
+    }
+  </style>
+
+    <rect width="180" height="56" fill="#f6f8fa"/>
+    <path d="M 34 12 L 138 12 L 146 20 L 146 44 L 42 44 L 34 36 Z" fill="#e9edf1"/>
+    <path d="M 34 12 L 138 12 L 146 20 L 146 44 L 42 44 L 34 36 Z" fill="none" stroke="#d7dde3" stroke-width="1"/>
+    <path d="M 138 12 L 146 20" stroke="#b8453f" stroke-width="2"/>
+    <path d="M 34 36 L 42 44" stroke="#b8453f" stroke-width="2"/>
+    <g class="fade">
+      <path d="M50.93 31.82L50.93 30.86L55.01 28.55L55.01 28.46L50.93 26.15L50.93 25.17L55.87 28.03L55.87 28.95L50.93 31.82" fill="#9d3a35"/>
+      <path d="M72.86 32L72.86 30.93L72.8 30.93Q72.69 31.16 72.56 31.38Q72.42 31.6 72.21 31.76Q71.99 31.93 71.69 32.03Q71.4 32.14 70.98 32.14L70.98 32.14Q69.67 32.14 69.03 31.08Q68.39 30.02 68.39 28.04L68.39 28.04Q68.39 25.97 69.1 24.9Q69.8 23.84 71.26 23.84L71.26 23.84Q71.82 23.84 72.24 23.98Q72.65 24.13 72.94 24.39Q73.24 24.64 73.43 24.96Q73.63 25.27 73.75 25.59L73.75 25.59L72.93 25.97Q72.82 25.71 72.69 25.47Q72.56 25.24 72.37 25.06Q72.18 24.88 71.91 24.78Q71.65 24.67 71.29 24.67L71.29 24.67Q70.33 24.67 69.87 25.4Q69.42 26.12 69.42 27.33L69.42 27.33L69.42 28.57Q69.42 29.18 69.51 29.68Q69.6 30.18 69.81 30.55Q70.03 30.92 70.37 31.12Q70.71 31.32 71.2 31.32L71.2 31.32Q71.98 31.32 72.42 30.85Q72.86 30.38 72.86 29.63L72.86 29.63L72.86 28.8L71.17 28.8L71.17 28.03L73.75 28.03L73.75 32L72.86 32M80.1 32.14L80.1 32.14Q79.36 32.14 78.84 31.86Q78.31 31.57 77.96 31.05Q77.62 30.52 77.46 29.75Q77.29 28.98 77.29 27.99L77.29 27.99Q77.29 27.01 77.46 26.23Q77.62 25.46 77.96 24.93Q78.31 24.4 78.84 24.12Q79.36 23.84 80.1 23.84L80.1 23.84Q80.84 23.84 81.37 24.12Q81.89 24.4 82.24 24.93Q82.58 25.46 82.75 26.23Q82.91 27.01 82.91 27.99L82.91 27.99Q82.91 28.98 82.75 29.75Q82.58 30.52 82.24 31.05Q81.89 31.57 81.37 31.86Q80.84 32.14 80.1 32.14M80.1 31.3L80.1 31.3Q80.58 31.3 80.92 31.11Q81.25 30.92 81.47 30.57Q81.69 30.23 81.78 29.74Q81.88 29.25 81.88 28.64L81.88 28.64L81.88 27.33Q81.88 26.73 81.78 26.24Q81.69 25.74 81.47 25.4Q81.25 25.05 80.92 24.86Q80.58 24.67 80.1 24.67L80.1 24.67Q79.62 24.67 79.28 24.86Q78.95 25.05 78.73 25.4Q78.51 25.74 78.42 26.24Q78.32 26.73 78.32 27.33L78.32 27.33L78.32 28.64Q78.32 29.25 78.42 29.74Q78.51 30.23 78.73 30.57Q78.95 30.92 79.28 31.11Q79.62 31.3 80.1 31.3M92.11 32L91.08 32L90.4 29.71L87.59 29.71L86.91 32L85.91 32L88.37 23.97L89.64 23.97L92.11 32M90.17 28.87L89.05 25L88.94 25L87.82 28.87L90.17 28.87M101.06 24.81L98.38 24.81L98.38 32L97.42 32L97.42 24.81L94.74 24.81L94.74 23.97L101.06 23.97L101.06 24.81M109.33 32L104.39 32L104.39 23.97L109.33 23.97L109.33 24.81L105.35 24.81L105.35 27.52L109.19 27.52L109.19 28.35L105.35 28.35L105.35 31.16L109.33 31.16L109.33 32M116.86 32L114.12 25.24L114.04 25.24L114.04 32L113.17 32L113.17 23.97L114.54 23.97L117.28 30.74L117.36 30.74L117.36 23.97L118.23 23.97L118.23 32L116.86 32M125.26 32L123.94 32L121.56 23.97L122.59 23.97L123.73 27.99L124.59 31.02L124.65 31.02L125.51 27.99L126.65 23.97L127.64 23.97L125.26 32" fill="#1a2129"/>
+    </g>
+</svg>
