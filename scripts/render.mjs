@@ -1,60 +1,17 @@
-// Renders the static HUD panels (header, operator, goat, library, systems,
-// footer, link chips) in light and dark, all text as outlines of the site
+// Renders the static HUD panels (profile, goat, library, systems,
+// footer, projects and link slices) in light and dark, all text as outlines of the site
 // faces. The telemetry panel is rendered separately by telemetry.mjs because
 // it depends on live GitHub data.
-import { writePanel, svgDoc, frame, panelDefs, bracket, micro, text, advance, marker, ticks, sectionTab } from "./lib.mjs";
+import { writePanel, svgDoc, frame, panelDefs, micro, text, button, sectionTab } from "./lib.mjs";
 
 const W = 1080;
+const CONTENT_X = 48;
+const RIGHT_X = W - CONTENT_X;
+const ILLUSTRATION_X = 888;
 
-// ---------------------------------------------------------------- header
+// ---------------------------------------------------------------- profile
 writePanel("header", (p) => {
-  const focusX = 40 + advance("FOCUS", { size: 12, ls: 2 }) + 10;
-  const body = `
-  ${frame(p, 8, 8, W - 16, 284, { arm: 22 })}
-  <g class="fade d1">
-    ${micro(p, 40, 44, "JOSHKOR1982 // PROFILE", { size: 11, ls: 3 })}
-    <circle class="blink" cx="${W - 150}" cy="40" r="4" fill="${p.accent}"/>
-    ${micro(p, W - 40, 44, "SYS ONLINE", { anchor: "end", fill: p.accent, size: 11, ls: 3 })}
-  </g>
-  <line class="draw d1" x1="40" y1="58" x2="${W - 40}" y2="58" stroke="${p.line}" stroke-width="1"/>
-
-  ${text("JOSHUA MILLETT", { x: 40, y: 138, size: 58, ls: 2, family: "disp", fill: p.ink, cls: "rise d2" })}
-  ${text("PLATFORM ENGINEER @ GEO OPEN ARCHITECTURE TRANSFORMATION [GOAT]", { x: 40, y: 172, size: 16, ls: 1.5, family: "sans", fill: p.muted, cls: "fade d3" })}
-
-  <g class="fade d4">
-    ${micro(p, 40, 212, "FOCUS", { fill: p.accent, size: 12, ls: 2 })}
-    ${marker(focusX, 208, p.accent)}
-    ${text("DATA INFRASTRUCTURE WHERE THE NETWORK DOES NOT COOPERATE", { x: focusX + 18, y: 212, size: 12.5, ls: 1.5, family: "sansSemi", fill: p.ink })}
-  </g>
-
-  ${ticks(p, 40, 248, W - 80)}
-  <g class="fade d5">
-    ${micro(p, 40, 272, "FIELD MANUALS · SIGNED OSS · EDGE KUBERNETES", { size: 10.5, ls: 2.5 })}
-    ${micro(p, W - 40, 272, "M.S. CYBER SECURITY / CKA / CKAD", { anchor: "end", size: 10.5, ls: 2.5 })}
-  </g>`;
-  return svgDoc(W, 300, "Joshua Millett, platform engineer at Geo Open Architecture Transformation (GOAT)", body);
-});
-
-// ---------------------------------------------------------------- operator
-writePanel("about", (p) => {
-  const rows = [
-    ["NAME", "Joshua Millett", p.ink],
-    ["ROLE", "Platform engineer", p.ink],
-    ["FOCUS", "Data infrastructure for disconnected,", p.ink],
-    ["", "partner and edge networks", p.ink],
-    ["CREDENTIALS", "M.S. Cyber Security · CKA · CKAD", p.ink],
-    ["BACKGROUND", "United States Army", p.ink],
-    ["STATUS", "Building the GOAT data fabric", p.accent],
-  ];
-  let left = "";
-  rows.forEach(([label, value, fill], i) => {
-    const y = 112 + i * 34;
-    const cls = `d${Math.min(i + 2, 8)}`;
-    if (label) left += micro(p, 56, y, label, { size: 11, ls: 2, cls: `fade ${cls}` });
-    left += text(value, { x: 196, y, size: 15, family: "sans", fill, cls: `rise ${cls}` });
-  });
-
-  const cx = 866, cy = 196, r = 104;
+  const cx = ILLUSTRATION_X, cy = 206, r = 92;
   const blip = (a, d, cls) => {
     const x = cx + d * Math.cos((a * Math.PI) / 180);
     const y = cy + d * Math.sin((a * Math.PI) / 180);
@@ -71,23 +28,37 @@ writePanel("about", (p) => {
       <line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="${p.accent}" stroke-width="1.5"/>
     </g>
     ${blip(205, r * 0.55, "d2")}${blip(330, r * 0.8, "d5")}${blip(80, r * 0.4, "d7")}
-    ${micro(p, cx, cy + r + 26, "COVERAGE // ALWAYS ON", { anchor: "middle", size: 10, ls: 3 })}
+    ${micro(p, cx, cy + r + 28, "PARTNER / EDGE NETWORKS", { anchor: "middle", size: 12, ls: 0.9 })}
   </g>`;
 
   const body = `
-  ${frame(p, 8, 8, W - 16, 336)}
-  ${sectionTab(p, "01", "ABOUT", "~/01-about", W)}
-  ${left}
-  ${radar}`;
-  return svgDoc(W, 352, "About Joshua Millett", body);
+  ${frame(p, 8, 8, W - 16, 368)}
+  <g class="fade d1">
+    ${micro(p, CONTENT_X, 44, "JOSHKOR1982 / PROFILE", { size: 12, ls: 1.2 })}
+    <circle cx="${RIGHT_X - 134}" cy="40" r="3" fill="${p.accent}"/>
+    ${micro(p, RIGHT_X, 44, "OPEN SOURCE", { anchor: "end", fill: p.accent, size: 12, ls: 1 })}
+  </g>
+  <line class="draw d1" x1="${CONTENT_X}" y1="64" x2="${RIGHT_X}" y2="64" stroke="${p.line}"/>
+  ${text("Joshua Millett", { x: CONTENT_X, y: 138, size: 60, ls: -1, family: "disp", fill: p.ink, cls: "rise d2" })}
+  ${text("Platform engineer", { x: CONTENT_X, y: 178, size: 27, family: "sansSemi", fill: p.ink, cls: "fade d3" })}
+  ${text("I build data infrastructure for disconnected,", { x: CONTENT_X, y: 220, size: 21, fill: p.muted, cls: "fade d4" })}
+  ${text("partner and edge networks.", { x: CONTENT_X, y: 250, size: 21, fill: p.muted, cls: "fade d4" })}
+  <g class="fade d5">
+    ${micro(p, CONTENT_X, 302, "CREDENTIALS", { size: 12, ls: 0.7 })}
+    ${text("M.S. Cyber Security · CKA · CKAD", { x: 190, y: 302, size: 19, fill: p.ink })}
+    ${micro(p, CONTENT_X, 340, "BACKGROUND", { size: 12, ls: 0.7 })}
+    ${text("United States Army", { x: 190, y: 340, size: 19, fill: p.ink })}
+  </g>
+${radar}`;
+  return svgDoc(W, 384, "Joshua Millett, platform engineer for disconnected, partner and edge networks. M.S. Cyber Security, CKA, CKAD. United States Army background.", body);
 });
 
 // ---------------------------------------------------------------- goat project
-// The panel is sliced: a top slab with the mesh, a row of link slots that the
-// README places inside it, and a closing bracket strip.
+// Equal-width linked slices close the open-bottom slab. Keep the README
+// elements adjacent and preserve the fractional widths when changing this band.
 writePanel("goat-top", (p) => {
-  const H = 168;
-  const mx = 886, my = 114, R = 36;
+  const H = 216;
+  const mx = ILLUSTRATION_X, my = 140, R = 48;
   const ring = [...Array(6)].map((_, i) => {
     const a = (Math.PI / 3) * i - Math.PI / 6;
     return [mx + R * Math.cos(a), my + R * Math.sin(a)];
@@ -113,53 +84,140 @@ writePanel("goat-top", (p) => {
   <path d="${shape}" fill="url(#gtg)"/>
   <rect x="8" y="8" width="${W - 16}" height="${H - 8}" fill="url(#gtd)" clip-path="url(#gtc)" opacity="0.55"/>
   <path d="${edge}" fill="none" stroke="${p.edge}" stroke-width="1"/>
-  ${sectionTab(p, "02", "GOAT PROJECT", "~/02-goat", W)}
+  ${sectionTab(p, "01", "GOAT PROJECT", "~/01-goat", W)}
   <g class="fade d2">
-    ${text("A self hosted data fabric: mesh, pub/sub and zero", { x: 56, y: 104, size: 15, family: "sans", fill: p.ink })}
-    ${text("trust access that keeps working when links fail.", { x: 56, y: 128, size: 15, family: "sans", fill: p.ink })}
-    ${micro(p, 56, 156, "PRIMARY PROJECT \u00B7 LEAD ENGINEER \u00B7 20+ ORG REPOS THIS YEAR", { size: 10.5, ls: 2.5 })}
+    ${text("Geo Open Architecture Transformation Network", { x: CONTENT_X, y: 112, size: 20, family: "sansSemi", fill: p.ink })}
+    ${text("A self-hosted data fabric for allied sensor networks.", { x: CONTENT_X, y: 144, size: 20, family: "sans", fill: p.ink })}
+    ${micro(p, CONTENT_X, 184, "PRIMARY PROJECT \u00B7 LEAD ENGINEER \u00B7 20+ ORG REPOS THIS YEAR", { size: 12.5, ls: 0.7 })}
   </g>
   ${mesh}`;
   return svgDoc(W, H, "The GOAT project: a self hosted data fabric built in the open", body);
 });
 
-const SLOTS = [
-  ["slot-goatcore", "GOATCORE", 180, "left"],
-  ["slot-octopod", "OCTO-POD", 180, "mid"],
-  ["slot-goatdocs", "GOATDOCS", 180, "mid"],
-  ["slot-goatstuff", "GOATSTUFF", 180, "mid"],
-  ["slot-goatenv", "GOATENV", 180, "mid"],
-  ["slot-org", "ALL REPOS", 180, "right"],
-  ["slot-site", "SITE", 216, "left"],
-  ["slot-manuals", "ALL MANUALS", 216, "mid"],
-  ["slot-pdf", "COMPLETE PDF", 216, "mid"],
-  ["slot-epub", "COMPLETE EPUB", 216, "mid"],
-  ["slot-siterepo", "SITE REPO", 216, "right"],
+const BANDS = [
+  [["slot-goatcore", "goatcore"], ["slot-octopod", "octo-pod"], ["slot-goatdocs", "goatdocs"], ["slot-goatstuff", "goatstuff"], ["slot-goatenv", "goatenv"], ["slot-org", "All repos"]],
+  [["slot-site", "Website"], ["slot-manuals", "All manuals"], ["slot-pdf", "Complete PDF"], ["slot-epub", "Complete EPUB"], ["slot-siterepo", "Source"]],
 ];
-for (const [name, label, sw, pos] of SLOTS) {
-  writePanel(name, (p) => {
-    const H = 60, r = 3;
-    const fx = pos === "left" ? 8 : 0;
-    const fw = sw - (pos === "left" || pos === "right" ? 8 : 0);
-    const size = 11.5, ls = 2;
-    const aw = advance("> ", { size, ls, family: "sansSemi" });
-    const lw = advance(label, { size, ls, family: "sansSemi" });
-    const cw = Math.round(aw + lw + 32);
-    const cx = fx + fw / 2, x0 = cx - (aw + lw) / 2;
-    const bx = cx - cw / 2;
-    let edge;
-    if (pos === "left") edge = `M 8.5 0 L 8.5 ${H - 0.5 - r} Q 8.5 ${H - 0.5} ${8.5 + r} ${H - 0.5} L ${sw} ${H - 0.5}`;
-    else if (pos === "right") edge = `M 0 ${H - 0.5} L ${sw - 8.5 - r} ${H - 0.5} Q ${sw - 8.5} ${H - 0.5} ${sw - 8.5} ${H - 0.5 - r} L ${sw - 8.5} 0`;
-    else edge = `M 0 ${H - 0.5} L ${sw} ${H - 0.5}`;
-    const body = `
-    <rect x="${fx}" y="0" width="${fw}" height="${H - 1}" fill="${p.panel}"/>
-    <path d="${edge}" fill="none" stroke="${p.edge}" stroke-width="1"/>
-    <rect x="${bx}" y="10" width="${cw}" height="32" rx="2" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
-    <g class="fade">
-      ${text("> ", { x: x0, y: 30, size, ls, family: "sansSemi", fill: p.accent })}
-      ${text(label, { x: x0 + aw, y: 30, size, ls, family: "sansSemi", fill: p.ink })}
-    </g>`;
-    return svgDoc(sw, H, label, body);
+for (const band of BANDS) {
+  const sw = W / band.length;
+  const cw = sw - 60;
+  const gap = (W - 2 * CONTENT_X - band.length * cw) / (band.length - 1);
+  band.forEach(([name, label], index) => {
+    writePanel(name, (p) => {
+      const H = 84, bottom = H - 8, r = 3;
+      const first = index === 0, last = index === band.length - 1;
+      const fx = first ? 8 : 0;
+      const fw = sw - (first || last ? 8 : 0);
+      const bx = CONTENT_X + index * (cw + gap) - index * sw;
+      let edge;
+      if (first) edge = `M 8.5 0 L 8.5 ${bottom - 0.5 - r} Q 8.5 ${bottom - 0.5} ${8.5 + r} ${bottom - 0.5} L ${sw} ${bottom - 0.5}`;
+      else if (last) edge = `M 0 ${bottom - 0.5} L ${sw - 8.5 - r} ${bottom - 0.5} Q ${sw - 8.5} ${bottom - 0.5} ${sw - 8.5} ${bottom - 0.5 - r} L ${sw - 8.5} 0`;
+      else edge = `M 0 ${bottom - 0.5} L ${sw} ${bottom - 0.5}`;
+      const body = `
+      <rect x="${fx}" y="0" width="${fw}" height="${bottom}" fill="${p.panel}"/>
+      <path d="${edge}" fill="none" stroke="${p.edge}" stroke-width="1"/>
+      ${button(p, bx, 16, cw, 44, label)}`;
+      return svgDoc(sw, H, label, body);
+    });
   });
 }
+
+// ---------------------------------------------------------------- library
+writePanel("library-top", (p) => {
+  const H = 260;
+  const shape = `M 8 8 L ${W - 8} 8 L ${W - 8} ${H} L 8 ${H} Z`;
+  const edge = `M 8.5 ${H} L 8.5 11.5 Q 8.5 8.5 11.5 8.5 L ${W - 11.5} 8.5 Q ${W - 8.5} 8.5 ${W - 8.5} 11.5 L ${W - 8.5} ${H}`;
+  const stat = (x, n, label, cls) => `
+    ${text(n, { x, y: 156, size: 64, family: "disp", fill: p.ink, cls: `rise ${cls}` })}
+    ${micro(p, x + 2, 188, label, { size: 13, ls: 0.8, cls: `fade ${cls}` })}`;
+  const heights = [52, 64, 46, 70, 58, 50, 66, 44, 60, 54, 68, 48, 62, 56];
+  let shelf = `<g class="rise d5">`;
+  heights.forEach((h, i) => {
+    const x = 752 + i * 20;
+    shelf += `<rect x="${x}" y="${200 - h}" width="16" height="${h}" fill="${i === 4 ? p.accent : p.ghost}" stroke="${p.edge}" stroke-width="1"/>`;
+  });
+  shelf += `<line x1="748" y1="202" x2="1028" y2="202" stroke="${p.dim}" stroke-width="2"/>
+    ${micro(p, RIGHT_X, 228, "ONE MANUAL PER TOOL", { anchor: "end", size: 12, ls: 0.9 })}</g>`;
+
+  const body = `
+  ${panelDefs(p, "lt", shape)}
+  <path d="${shape}" fill="url(#ltg)"/>
+  <rect x="8" y="8" width="${W - 16}" height="${H - 8}" fill="url(#ltd)" clip-path="url(#ltc)" opacity="0.55"/>
+  <path d="${edge}" fill="none" stroke="${p.edge}" stroke-width="1"/>
+  ${sectionTab(p, "02", "FIELD MANUALS", "~/02-library", W)}
+  ${stat(CONTENT_X, "71", "FIELD MANUALS", "d2")}
+  ${stat(270, "11", "CATEGORIES", "d3")}
+  ${stat(464, "3", "FORMATS", "d4")}
+  ${text("Practical guides for platform engineers at the edge.", { x: CONTENT_X, y: 228, size: 20, family: "sans", fill: p.ink, cls: "fade d5" })}
+  ${shelf}`;
+  return svgDoc(W, H, "The Platform Field Manual library: 71 manuals, 11 categories", body);
+});
+
+// ---------------------------------------------------------------- systems
+writePanel("systems", (p) => {
+  const rows = [
+    ["ORCHESTRATION", "Kubernetes · RKE2 · Flux · Helm"],
+    ["LANGUAGES", "Go · Rust · Python · Bash"],
+    ["DATA", "PostgreSQL · Object Storage · NATS · Kafka"],
+    ["NETWORK", "WireGuard · NetBird · CoreDNS · Cilium"],
+    ["DELIVERY", "GitHub Actions · Cosign · SBOMs · Air gapped delivery"],
+  ];
+  let out = "";
+  rows.forEach(([label, items], i) => {
+    const y = 110 + i * 40;
+    const cls = `d${Math.min(i + 2, 8)}`;
+    out += micro(p, CONTENT_X, y, label, { size: 13, ls: 0.7, cls: `fade ${cls}` });
+    out += text(items, { x: 226, y, size: 20, family: "sans", fill: p.ink, cls: `rise ${cls}` });
+    if (i < rows.length - 1) out += `<line x1="${CONTENT_X}" y1="${y + 17}" x2="${RIGHT_X}" y2="${y + 17}" stroke="${p.edge}"/>`;
+  });
+  const body = `
+  ${frame(p, 8, 8, W - 16, 304)}
+  ${sectionTab(p, "04", "SYSTEMS", "~/04-systems", W)}
+  ${out}`;
+  return svgDoc(W, 320, "Systems and tooling", body);
+});
+
+// ---------------------------------------------------------------- footer
+writePanel("footer", (p) => {
+  const body = `
+  ${frame(p, 8, 8, W - 16, 112)}
+  <g class="fade d1">
+    ${micro(p, CONTENT_X, 45, "CURRENT WORK", { fill: p.accent, size: 12, ls: 1 })}
+    ${text("Writing the Platform Field Manual", { x: CONTENT_X, y: 86, size: 23, family: "sansSemi", fill: p.ink })}
+    ${text("platformfieldmanual.com", { x: RIGHT_X, y: 86, size: 14, family: "mono", fill: p.muted, anchor: "end" })}
+  </g>`;
+  return svgDoc(W, 128, "Current work: writing the Platform Field Manual", body);
+});
+
+// ---------------------------------------------------------------- arw side project
+writePanel("arw", (p) => {
+  const H = 244;
+  // A single pane of glass: a small window with meter rows.
+  const ww = 240, wh = 60, wx = ILLUSTRATION_X - ww / 2, wy = 96;
+  const rows = [[0.82, false], [0.55, true], [0.68, false]];
+  let pane = `<g class="fade d3">
+    <rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
+    <rect x="${wx}" y="${wy}" width="${ww}" height="13" fill="${p.panel}" stroke="${p.edge}" stroke-width="1"/>
+    <circle cx="${wx + 10}" cy="${wy + 6.5}" r="2.2" fill="${p.accent}"/>
+    <circle cx="${wx + 22}" cy="${wy + 6.5}" r="2.2" fill="${p.dim}"/>`;
+  rows.forEach(([frac, hot], i) => {
+    const ry = wy + 20 + i * 12;
+    pane += `<rect x="${wx + 12}" y="${ry}" width="${ww - 24}" height="6" fill="${p.panel}"/>`;
+    pane += `<rect ${hot ? `class="pulse" ` : ""}x="${wx + 12}" y="${ry}" width="${(ww - 24) * frac}" height="6" fill="${hot ? p.accent : p.dim}"/>`;
+  });
+  pane += `</g>`;
+
+  const body = `
+  ${frame(p, 8, 8, W - 16, H - 16)}
+  ${sectionTab(p, "05", "PROJECTS", "~/05-projects", W)}
+  ${pane}
+  <g class="fade d2">
+    ${text("ARW: a private retirement workbench.", { x: CONTENT_X, y: 120, size: 20, family: "sans", fill: p.ink })}
+    ${text("Plan the whole transition on your own computer.", { x: CONTENT_X, y: 152, size: 20, family: "sans", fill: p.ink })}
+    ${micro(p, CONTENT_X, 202, "GO \u00B7 LOCAL FIRST \u00B7 AI ADVISOR \u00B7 FREE AND OPEN SOURCE", { size: 12.5, ls: 0.7 })}
+  </g>
+  ${button(p, ILLUSTRATION_X - 96, 180, 192, 36, "View on GitHub", { size: 15 })}`;
+  return svgDoc(W, H, "ARW, the Army Retirement Workbench: a side project in Go", body);
+});
+
 console.log("static panels done");
