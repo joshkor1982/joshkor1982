@@ -1,4 +1,4 @@
-![Joshua Millett: platform engineer, field manuals](banner.gif)
+![Joshua Millett: platform engineer, field manuals](banner.jpg)
 
 Platform engineer and U.S. Army Master Sergeant. I build and run platforms for
 disconnected, coalition and edge networks: where the internet is slow, hostile,
