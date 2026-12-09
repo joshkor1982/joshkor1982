@@ -1,9 +1,9 @@
 {
-  "commits": 118,
+  "commits": 119,
   "pullRequests": 135,
   "reviews": 55,
   "issues": 48,
-  "yearTotal": 361,
+  "yearTotal": 362,
   "weeks": [
     1,
     0,
@@ -30,16 +30,16 @@
     2,
     13,
     85,
-    35
+    36
   ],
   "languages": [
     {
       "name": "Go",
-      "pct": 50
+      "pct": 49
     },
     {
       "name": "HTML",
-      "pct": 23
+      "pct": 22
     },
     {
       "name": "CSS",
@@ -51,7 +51,7 @@
     },
     {
       "name": "JavaScript",
-      "pct": 4
+      "pct": 6
     },
     {
       "name": "Astro",
