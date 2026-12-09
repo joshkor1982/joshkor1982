@@ -75,11 +75,11 @@ writePanel("operator", (p) => {
   </g>`;
 
   const body = `
-  ${frame(p, 8, 8, W - 16, 324)}
+  ${frame(p, 8, 8, W - 16, 336)}
   ${sectionTab(p, "01", "OPERATOR", "~/01-operator", W)}
   ${left}
   ${radar}`;
-  return svgDoc(W, 340, "Operator profile", body);
+  return svgDoc(W, 352, "Operator profile", body);
 });
 
 // ---------------------------------------------------------------- goat project
@@ -235,7 +235,7 @@ writePanel("footer", (p) => {
 
 // ---------------------------------------------------------------- arw side project
 writePanel("arw", (p) => {
-  const H = 160;
+  const H = 172;
   // A single pane of glass: a small window with meter rows.
   const wx = 760, wy = 72, ww = 280, wh = 68;
   const rows = [[0.82, false], [0.55, true], [0.68, false]];
@@ -255,7 +255,7 @@ writePanel("arw", (p) => {
   const clw = advance(chipLabel, { size: 11, ls: 2 });
   const body = `
   ${frame(p, 8, 8, W - 16, H - 16)}
-  ${sectionTab(p, "06", "OFF DUTY", "~/06-arw", W)}
+  ${sectionTab(p, "06", "PROJECTS", "~/06-projects", W)}
   ${pane}
   <g class="fade d2">
     ${text("ARW: an Army retirement workbench. One private pane of glass for", { x: 56, y: 100, size: 15, fill: p.ink })}

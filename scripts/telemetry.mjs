@@ -137,11 +137,11 @@ writePanel("telemetry", (p) => {
     ${micro(p, bx + bw, sy + 32, `SOURCE GITHUB // ${stats.refreshed}`, { anchor: "end", size: 10, ls: 2, fill: p.dim })}</g>`;
 
   const body = `
-  ${frame(p, 8, 8, W - 16, 444)}
+  ${frame(p, 8, 8, W - 16, 456)}
   ${sectionTab(p, "04", "TELEMETRY", "~/04-telemetry", W)}
   ${gauges}
   ${trace}
   ${spectrum}`;
-  return svgDoc(W, 460, "GitHub telemetry: activity over the past year", body);
+  return svgDoc(W, 472, "GitHub telemetry: activity over the past year", body);
 });
 console.log("telemetry done:", JSON.stringify({ ...stats, weeks: undefined }));
