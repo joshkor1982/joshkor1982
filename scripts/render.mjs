@@ -135,35 +135,42 @@ writePanel("goat-bottom", (p) => {
 });
 
 const SLOTS = [
-  ["slot-goatcore", "GOATCORE"],
-  ["slot-octopod", "OCTO-POD"],
-  ["slot-goatdocs", "GOATDOCS"],
-  ["slot-goatstuff", "GOATSTUFF"],
-  ["slot-goatenv", "GOATENV"],
-  ["slot-org", "ALL REPOS"],
+  ["slot-goatcore", "GOATCORE", 180],
+  ["slot-octopod", "OCTO-POD", 180],
+  ["slot-goatdocs", "GOATDOCS", 180],
+  ["slot-goatstuff", "GOATSTUFF", 180],
+  ["slot-goatenv", "GOATENV", 180],
+  ["slot-org", "ALL REPOS", 180],
+  ["slot-site", "SITE", 216],
+  ["slot-manuals", "ALL MANUALS", 216],
+  ["slot-pdf", "COMPLETE PDF", 216],
+  ["slot-epub", "COMPLETE EPUB", 216],
+  ["slot-siterepo", "SITE REPO", 216],
 ];
-for (const [name, label] of SLOTS) {
+for (const [name, label, sw] of SLOTS) {
   writePanel(name, (p) => {
     const size = 11.5, ls = 2;
     const aw = advance("> ", { size, ls });
     const lw = advance(label, { size, ls });
     const cw = Math.round(aw + lw + 32);
-    const cx = 90, x0 = cx - (aw + lw) / 2;
+    const cx = sw / 2, x0 = cx - (aw + lw) / 2;
     const bx = cx - cw / 2;
     const body = `
-    <rect width="180" height="56" fill="${p.panel}"/>
+    <rect width="${sw}" height="56" fill="${p.panel}"/>
     <rect x="${bx}" y="12" width="${cw}" height="32" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
     ${bracket(p, bx, 12, 1, 1, 8)}${bracket(p, bx + cw, 12, -1, 1, 8)}${bracket(p, bx, 44, 1, -1, 8)}${bracket(p, bx + cw, 44, -1, -1, 8)}
     <g class="fade">
       ${text("> ", { x: x0, y: 32, size, ls, fill: p.accent })}
       ${text(label, { x: x0 + aw, y: 32, size, ls, fill: p.ink })}
     </g>`;
-    return svgDoc(180, 56, label, body);
+    return svgDoc(sw, 56, label, body);
   });
 }
 
 // ---------------------------------------------------------------- library
-writePanel("library", (p) => {
+writePanel("library-top", (p) => {
+  const H = 252;
+  const shape = `M 8 8 L ${W - 8} 8 L ${W - 8} ${H} L 8 ${H} Z`;
   const stat = (x, n, label, cls) => `
     ${text(n, { x, y: 168, size: 64, family: "disp", fill: p.ink, cls: `rise ${cls}` })}
     ${micro(p, x + 2, 194, label, { size: 11, ls: 3, cls: `fade ${cls}` })}`;
@@ -177,17 +184,18 @@ writePanel("library", (p) => {
     ${micro(p, 1040, 232, "ONE MANUAL PER TOOL", { anchor: "end", size: 10, ls: 3 })}</g>`;
 
   const body = `
-  ${frame(p, 8, 8, W - 16, 284)}
+  ${panelDefs(p, "lt", shape)}
+  <path d="${shape}" fill="url(#ltg)"/>
+  <rect x="8" y="8" width="${W - 16}" height="${H - 8}" fill="url(#ltd)" clip-path="url(#ltc)" opacity="0.55"/>
+  <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>
+  ${bracket(p, 8, 8, 1, 1, 22)}
+  ${bracket(p, W - 8, 8, -1, 1, 22)}
   ${sectionTab(p, "03", "THE LIBRARY", "~/03-library", W)}
   ${stat(56, "71", "FIELD MANUALS", "d2")}
   ${stat(286, "11", "CATEGORIES", "d3")}
   ${stat(476, "3", "FORMATS", "d4")}
-  ${shelf}
-  <g class="fade d6">
-    ${micro(p, 56, 248, "READ ONLINE · PDF · EPUB", { size: 11, ls: 3 })}
-    ${micro(p, 56, 272, "PLATFORMFIELDMANUAL.COM", { fill: p.accent, size: 11, ls: 3 })}
-  </g>`;
-  return svgDoc(W, 300, "The Platform Field Manual library: 71 manuals, 11 categories", body);
+  ${shelf}`;
+  return svgDoc(W, H, "The Platform Field Manual library: 71 manuals, 11 categories", body);
 });
 
 // ---------------------------------------------------------------- systems
@@ -268,27 +276,4 @@ writePanel("arw", (p) => {
   return svgDoc(W, H, "ARW, the Army Retirement Workbench: a side project in Go", body);
 });
 
-// ---------------------------------------------------------------- link chips
-const chips = [
-  ["chip-site", "SITE"],
-  ["chip-library", "THE LIBRARY"],
-  ["chip-pdf", "COMPLETE PDF"],
-  ["chip-repo", "SITE REPO"],
-];
-for (const [name, label] of chips) {
-  writePanel(name, (p) => {
-    const size = 12, ls = 3;
-    const aw = advance("> ", { size, ls });
-    const lw = advance(label, { size, ls });
-    const w = Math.round(aw + lw + 44);
-    const x0 = (w - aw - lw) / 2;
-    const body = `
-    ${frame(p, 2, 2, w - 4, 36, { arm: 9 })}
-    <g class="fade">
-      ${text("> ", { x: x0, y: 24, size, ls, fill: p.accent })}
-      ${text(label, { x: x0 + aw, y: 24, size, ls, fill: p.ink })}
-    </g>`;
-    return svgDoc(w, 40, label, body);
-  });
-}
 console.log("static panels done");
