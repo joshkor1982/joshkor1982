@@ -1,15 +1,10 @@
 ![Joshua Millett: platform engineer, field manuals](banner.jpg)
 
-Platform engineer and U.S. Army Master Sergeant. I build and run platforms for
-disconnected, coalition and edge networks: where the internet is slow, hostile,
-or gone.
+Platform engineer. I build and run data infrastructure for disconnected,
+partner and edge networks: where the internet is slow, hostile, or gone.
 
-Technical lead of **GOATNet**, the open-source data backbone behind NATO's
-Eastern Flank Deterrence Initiative
-([AP News, Dec 2026](https://apnews.com/article/russia-nato-baltics-data-us-army-estonia-f4ea9e97788400cb38f37af7498097dc)).
-Founding platform engineer at the first Soldier-led U.S. Army Software Factory.
 Author of the **[Platform Field Manual](https://platformfieldmanual.com)**:
-71 field manuals for platform engineers, online, PDF and EPUB.
+71 field manuals for platform engineers, readable online, as PDFs and as EPUBs.
 
 **`> currently_`**
 
@@ -21,7 +16,6 @@ Author of the **[Platform Field Manual](https://platformfieldmanual.com)**:
 
 [platformfieldmanual.com](https://platformfieldmanual.com) ·
 [The Complete Field Manual (PDF)](https://platformfieldmanual.com/field-manuals/complete-field-manual.pdf) ·
-[GOAT Core](https://github.com/USAREUR-AF/goatcore) ·
-[octo-pod](https://github.com/USAREUR-AF/octo-pod)
+[The site's repository](https://github.com/joshkor1982/platformfieldmanual)
 
-M.S. Cyber Security · CKA · CKAD · Secret clearance
+M.S. Cyber Security · CKA · CKAD
