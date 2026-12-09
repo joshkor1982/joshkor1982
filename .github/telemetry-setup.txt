@@ -1,0 +1,69 @@
+PROFILE TELEMETRY
+
+The profile has five sections: 00 Profile, 01 Telemetry, 02 GOAT Project,
+03 Platform Field Manual, and 04 ARW Project. The project logo badges retain
+original artwork; no names, URLs, source or review text from private projects
+are written to the public telemetry snapshots.
+
+WHAT THE NUMBERS MEAN
+
+Public commits and public PRs: GitHub's contribution collection.
+Private activity: restrictedContributionsCount, an anonymized aggregate across
+contribution types, not a private commit count. Enable Private contributions
+in your GitHub profile's Contribution settings. The calendar total already
+includes this aggregate; do not add it again.
+
+Review submissions: each submitted review within the collection period,
+including repeat reviews on the same PR. Pending drafts are excluded; submitted
+reviews subsequently dismissed still count as submissions. Ordinary PR comments
+are not reviews.
+PRs reviewed: distinct PRs with a qualifying submitted review.
+PRs merged: PRs whose mergedBy actor is the profile owner and whose mergedAt
+falls in the period. An authored PR merged by someone else does not count.
+
+Review and merge collection covers current accessible owner, collaborator and
+organization-member repositories. Both affiliation filters must be set;
+GitHub's defaults otherwise omit organization repositories. Repositories no
+longer accessible cannot be counted. Every repository, PR and review page is
+followed. PR pagination stops once updatedAt predates the collection period.
+These three counters include public and privately collected totals. They are
+separate measures and must not be added together as a contribution total.
+
+REFRESH
+
+npm run refresh:activity         # public repositories
+npm run refresh:activity:private # public and private repos readable by gh login
+npm run refresh:telemetry        # profile aggregate and calendar
+npm run render                  # rebuild using saved snapshots, no API requests
+npm test
+
+The daily workflow refreshes public activity. Without a private activity token,
+it retains the last private snapshot and its original date, shown in the panel.
+The private snapshot has its own one-year window in assets/activity.json. As it
+ages, the combined review/merge counters combine snapshots with different dates;
+the displayed private date makes that limitation explicit.
+
+Optional Actions secrets for unattended private refresh:
+
+ACTIVITY_STATS_TOKEN: a token with read-only Pull requests and Metadata access
+to the selected repositories. Organization policy/approval may be required.
+Only repositories readable by that token can contribute to the private totals.
+Do not reuse a broad local credential just to automate these counters.
+
+PROFILE_STATS_TOKEN: a separate read:user-only classic token, if the default
+workflow token cannot read the private contribution aggregate. Keep the profile's
+Private contributions setting enabled. Broader repository visibility changes
+which contributions GitHub classifies as restricted, so keep these tokens
+separate. Neither token is used for git pushes; the workflow's built-in token
+continues to handle the scheduled bot commit.
+
+Do not put tokens in chat or git. No repository names, PR IDs, review IDs,
+authors, titles, URLs or content are persisted by the activity collector. IDs
+and merger identity are used transiently for pagination, attribution and
+counting. API errors are redacted; a failed collection leaves the last snapshot
+in place instead of publishing a partial or zero result.
+
+Sources:
+https://docs.github.com/en/graphql/reference/users#contributionscollection
+https://docs.github.com/en/graphql/reference/pulls#pullrequest
+https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements

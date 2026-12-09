@@ -191,12 +191,12 @@ export function ticks(p, x, y, w, n = 60) {
   return out + `</g>`;
 }
 
-// Section tab: ghost numeral, accent label, path hint on the right.
+// Section tab: ghost numeral and project title.
 export function sectionTab(p, num, label, path, width) {
   return `
   ${text(num, { x: 48, y: 54, size: 42, fill: p.ghost, family: "disp", cls: "fade" })}
   ${micro(p, 112, 46, label, { fill: p.accent, size: 18, ls: 0.6 })}
-  ${micro(p, width - 48, 46, path, { anchor: "end", fill: p.dim, size: 11, ls: 0.3, family: "mono" })}
+  ${path ? micro(p, width - 48, 46, path, { anchor: "end", fill: p.dim, size: 11, ls: 0.3, family: "mono" }) : ""}
   <line class="draw" x1="48" y1="64" x2="${width - 48}" y2="64" stroke="${p.line}" stroke-width="1"/>`;
 }
 
@@ -212,7 +212,7 @@ export function writePanel(name, build) {
   mkdirSync(OUT, { recursive: true });
   for (const theme of ["dark", "light"]) {
     const file = join(OUT, `${name}-${theme}.svg`);
-    writeFileSync(file, build(PALETTES[theme], theme));
+    writeFileSync(file, build(PALETTES[theme], theme).replace(/[ \t]+$/gm, ""));
     console.log("wrote", file);
   }
 }

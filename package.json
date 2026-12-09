@@ -6,7 +6,9 @@
   "scripts": {
     "render": "node scripts/render.mjs && node scripts/telemetry.mjs --cached",
     "refresh:telemetry": "node scripts/telemetry.mjs",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test scripts/telemetry-data.test.mjs scripts/github-activity.test.mjs",
+    "refresh:activity": "node scripts/refresh-activity.mjs",
+    "refresh:activity:private": "node scripts/refresh-activity.mjs --include-private"
   },
   "repository": {
     "type": "git",

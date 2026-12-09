@@ -1,0 +1,20 @@
+{
+  "public": {
+    "from": "2025-12-09T19:46:22.865Z",
+    "to": "2026-12-09T19:46:22.865Z",
+    "refreshed": "2026-12-09",
+    "repositories": 44,
+    "reviewSubmissions": 60,
+    "reviewedPullRequests": 55,
+    "mergedPullRequests": 112
+  },
+  "private": {
+    "from": "2025-12-09T19:46:22.865Z",
+    "to": "2026-12-09T19:46:22.865Z",
+    "refreshed": "2026-12-09",
+    "repositories": 147,
+    "reviewSubmissions": 297,
+    "reviewedPullRequests": 223,
+    "mergedPullRequests": 405
+  }
+}

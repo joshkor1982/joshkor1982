@@ -1,0 +1,11 @@
+PROJECT LOGO SOURCES
+
+GOAT: existing GOAT docs/assets/goat-logo.svg, original vector paths.
+ARW: joshkor1982/retirement-workbench, static/brand/arw-logo.svg.
+PFM: joshkor1982/platformfieldmanual, public/pfm-mark-new.png.
+
+These are the project owner's supplied brand assets, preserved as originals.
+The profile badges apply red (#e05549) on black (#0e1116). They are color
+variants of the existing marks, not new logos. PFM is embedded in an SVG mask
+to preserve the original lettering and transparency without tracing it.
+Logo marks remain associated with their respective projects.

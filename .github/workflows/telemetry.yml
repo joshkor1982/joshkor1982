@@ -11,6 +11,7 @@ permissions:
 jobs:
   telemetry:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,8 +19,20 @@ jobs:
           node-version: "22"
       - name: Install dependencies
         run: npm ci
+      - name: Check telemetry data handling
+        run: npm test
+      - name: Collect review submissions and merge actions
+        env:
+          # Optional token with read-only Pull requests access to selected repos.
+          ACTIVITY_STATS_TOKEN: ${{ secrets.ACTIVITY_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: joshkor1982
+        run: npm run refresh:activity
       - name: Render the telemetry panel
         env:
+          # Optional personal token with read:user only. Keep the profile's
+          # Private contributions setting enabled. Never store the token in git.
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: joshkor1982
         run: node scripts/telemetry.mjs
@@ -27,6 +40,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/hud/telemetry-dark.svg assets/hud/telemetry-light.svg assets/stats.json
+          git add assets/hud/telemetry-dark.svg assets/hud/telemetry-light.svg assets/stats.json assets/activity.json
           git diff --quiet --cached || git commit -m "chore: refresh telemetry"
           git push
