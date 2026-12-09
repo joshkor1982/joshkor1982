@@ -10,7 +10,7 @@ Author of the **[Platform Field Manual](https://platformfieldmanual.com)**:
 
 - Writing the Platform Field Manual library: one terse, version-checked manual per tool
 - Shipping signed, reproducible open source into air-gapped networks: Cosign, Trivy, SBOMs, no reach-back
-- Kubernetes at the edge: RKE2, Flux, Helm, CloudNativePG
+- Running Kubernetes at the edge: clusters that keep working when the uplink is gone
 
 **`> start_here_`**
 
