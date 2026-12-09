@@ -107,11 +107,12 @@ writePanel("goat-top", (p) => {
   });
   mesh += `</g>`;
   const shape = `M 8 8 L ${W - 8} 8 L ${W - 8} ${H} L 8 ${H} Z`;
+  const edge = `M 8.5 ${H} L 8.5 11.5 Q 8.5 8.5 11.5 8.5 L ${W - 11.5} 8.5 Q ${W - 8.5} 8.5 ${W - 8.5} 11.5 L ${W - 8.5} ${H}`;
   const body = `
   ${panelDefs(p, "gt", shape)}
   <path d="${shape}" fill="url(#gtg)"/>
   <rect x="8" y="8" width="${W - 16}" height="${H - 8}" fill="url(#gtd)" clip-path="url(#gtc)" opacity="0.55"/>
-  <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>
+  <path d="${edge}" fill="none" stroke="${p.edge}" stroke-width="1"/>
   ${sectionTab(p, "02", "GOAT PROJECT", "~/02-goat", W)}
   <g class="fade d2">
     ${text("A self hosted data fabric: mesh, pub/sub and zero", { x: 56, y: 104, size: 15, family: "sans", fill: p.ink })}
@@ -122,156 +123,43 @@ writePanel("goat-top", (p) => {
   return svgDoc(W, H, "The GOAT project: a self hosted data fabric built in the open", body);
 });
 
-writePanel("goat-bottom", (p) => {
-  const shape = `M 8 0 L ${W - 8} 0 L ${W - 8} 28 L 8 28 Z`;
-  const body = `
-  <path d="${shape}" fill="${p.panel}"/>
-  <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>`;
-  return svgDoc(W, 36, "", body);
-});
-
 const SLOTS = [
-  ["slot-goatcore", "GOATCORE", 180],
-  ["slot-octopod", "OCTO-POD", 180],
-  ["slot-goatdocs", "GOATDOCS", 180],
-  ["slot-goatstuff", "GOATSTUFF", 180],
-  ["slot-goatenv", "GOATENV", 180],
-  ["slot-org", "ALL REPOS", 180],
-  ["slot-site", "SITE", 216],
-  ["slot-manuals", "ALL MANUALS", 216],
-  ["slot-pdf", "COMPLETE PDF", 216],
-  ["slot-epub", "COMPLETE EPUB", 216],
-  ["slot-siterepo", "SITE REPO", 216],
+  ["slot-goatcore", "GOATCORE", 180, "left"],
+  ["slot-octopod", "OCTO-POD", 180, "mid"],
+  ["slot-goatdocs", "GOATDOCS", 180, "mid"],
+  ["slot-goatstuff", "GOATSTUFF", 180, "mid"],
+  ["slot-goatenv", "GOATENV", 180, "mid"],
+  ["slot-org", "ALL REPOS", 180, "right"],
+  ["slot-site", "SITE", 216, "left"],
+  ["slot-manuals", "ALL MANUALS", 216, "mid"],
+  ["slot-pdf", "COMPLETE PDF", 216, "mid"],
+  ["slot-epub", "COMPLETE EPUB", 216, "mid"],
+  ["slot-siterepo", "SITE REPO", 216, "right"],
 ];
-for (const [name, label, sw] of SLOTS) {
+for (const [name, label, sw, pos] of SLOTS) {
   writePanel(name, (p) => {
+    const H = 60, r = 3;
+    const fx = pos === "left" ? 8 : 0;
+    const fw = sw - (pos === "left" || pos === "right" ? 8 : 0);
     const size = 11.5, ls = 2;
-    const aw = advance("> ", { size, ls });
-    const lw = advance(label, { size, ls });
+    const aw = advance("> ", { size, ls, family: "sansSemi" });
+    const lw = advance(label, { size, ls, family: "sansSemi" });
     const cw = Math.round(aw + lw + 32);
-    const cx = sw / 2, x0 = cx - (aw + lw) / 2;
+    const cx = fx + fw / 2, x0 = cx - (aw + lw) / 2;
     const bx = cx - cw / 2;
+    let edge;
+    if (pos === "left") edge = `M 8.5 0 L 8.5 ${H - 0.5 - r} Q 8.5 ${H - 0.5} ${8.5 + r} ${H - 0.5} L ${sw} ${H - 0.5}`;
+    else if (pos === "right") edge = `M 0 ${H - 0.5} L ${sw - 8.5 - r} ${H - 0.5} Q ${sw - 8.5} ${H - 0.5} ${sw - 8.5} ${H - 0.5 - r} L ${sw - 8.5} 0`;
+    else edge = `M 0 ${H - 0.5} L ${sw} ${H - 0.5}`;
     const body = `
-    <rect width="${sw}" height="56" fill="${p.panel}"/>
-    <rect x="${bx}" y="12" width="${cw}" height="32" rx="2" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
+    <rect x="${fx}" y="0" width="${fw}" height="${H - 1}" fill="${p.panel}"/>
+    <path d="${edge}" fill="none" stroke="${p.edge}" stroke-width="1"/>
+    <rect x="${bx}" y="10" width="${cw}" height="32" rx="2" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
     <g class="fade">
-      ${text("> ", { x: x0, y: 32, size, ls, family: "sansSemi", fill: p.accent })}
-      ${text(label, { x: x0 + aw, y: 32, size, ls, family: "sansSemi", fill: p.ink })}
+      ${text("> ", { x: x0, y: 30, size, ls, family: "sansSemi", fill: p.accent })}
+      ${text(label, { x: x0 + aw, y: 30, size, ls, family: "sansSemi", fill: p.ink })}
     </g>`;
-    return svgDoc(sw, 56, label, body);
+    return svgDoc(sw, H, label, body);
   });
 }
-
-// ---------------------------------------------------------------- library
-writePanel("library-top", (p) => {
-  const H = 252;
-  const shape = `M 8 8 L ${W - 8} 8 L ${W - 8} ${H} L 8 ${H} Z`;
-  const stat = (x, n, label, cls) => `
-    ${text(n, { x, y: 168, size: 64, family: "disp", fill: p.ink, cls: `rise ${cls}` })}
-    ${micro(p, x + 2, 194, label, { size: 11, ls: 3, cls: `fade ${cls}` })}`;
-  const heights = [52, 64, 46, 70, 58, 50, 66, 44, 60, 54, 68, 48, 62, 56];
-  let shelf = `<g class="rise d5">`;
-  heights.forEach((h, i) => {
-    const x = 700 + i * 24;
-    shelf += `<rect x="${x}" y="${206 - h}" width="16" height="${h}" fill="${i === 4 ? p.accent : p.ghost}" stroke="${p.edge}" stroke-width="1"/>`;
-  });
-  shelf += `<line x1="696" y1="208" x2="1040" y2="208" stroke="${p.dim}" stroke-width="2"/>
-    ${micro(p, 1040, 232, "ONE MANUAL PER TOOL", { anchor: "end", size: 10, ls: 3 })}</g>`;
-
-  const body = `
-  ${panelDefs(p, "lt", shape)}
-  <path d="${shape}" fill="url(#ltg)"/>
-  <rect x="8" y="8" width="${W - 16}" height="${H - 8}" fill="url(#ltd)" clip-path="url(#ltc)" opacity="0.55"/>
-  <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>
-  ${sectionTab(p, "03", "THE LIBRARY", "~/03-library", W)}
-  ${stat(56, "71", "FIELD MANUALS", "d2")}
-  ${stat(286, "11", "CATEGORIES", "d3")}
-  ${stat(476, "3", "FORMATS", "d4")}
-  ${text("Field manuals for platform engineers at the edge.", { x: 56, y: 232, size: 15, family: "sans", fill: p.ink, cls: "fade d5" })}
-  ${shelf}`;
-  return svgDoc(W, H, "The Platform Field Manual library: 71 manuals, 11 categories", body);
-});
-
-// ---------------------------------------------------------------- systems
-writePanel("systems", (p) => {
-  const rows = [
-    ["ORCHESTRATION", "Kubernetes · RKE2 · Flux · Helm", 5],
-    ["LANGUAGES", "Go · Rust · Python · Bash", 4],
-    ["DATA", "PostgreSQL · Object Storage · NATS · Kafka", 4],
-    ["NETWORK", "WireGuard · NetBird · CoreDNS · Cilium", 5],
-    ["DELIVERY", "GitHub Actions · Cosign · SBOMs · Air gapped delivery", 5],
-  ];
-  let out = "";
-  rows.forEach(([label, items, level], i) => {
-    const y = 110 + i * 40;
-    const cls = `d${Math.min(i + 2, 8)}`;
-    out += micro(p, 56, y, label, { size: 11, ls: 2, cls: `fade ${cls}` });
-    out += text(items, { x: 226, y, size: 15, fill: p.ink, cls: `rise ${cls}` });
-    for (let s = 0; s < 5; s++) {
-      out += `<rect class="fade ${cls}" x="${920 + s * 22}" y="${y - 10}" width="16" height="10" fill="${s < level ? p.accent : p.ghost}" stroke="${p.edge}" stroke-width="1"/>`;
-    }
-  });
-  const body = `
-  ${frame(p, 8, 8, W - 16, 304)}
-  ${sectionTab(p, "05", "SYSTEMS", "~/05-systems", W)}
-  ${out}`;
-  return svgDoc(W, 320, "Systems and tooling", body);
-});
-
-// ---------------------------------------------------------------- footer
-writePanel("footer", (p) => {
-  const opX = 40 + advance("CURRENT OPERATION", { size: 12, ls: 2 }) + 10;
-  const msg = "WRITING THE PLATFORM FIELD MANUAL";
-  const msgX = opX + 18;
-  const curX = msgX + advance(msg, { size: 13, ls: 1.5, family: "sansSemi" }) + 10;
-  const body = `
-  ${frame(p, 8, 8, W - 16, 88)}
-  <g class="fade d1">
-    ${micro(p, 40, 60, "CURRENT OPERATION", { fill: p.accent, size: 12, ls: 2 })}
-    ${marker(opX, 56, p.accent)}
-    ${text(msg, { x: msgX, y: 60, size: 13, ls: 1.5, family: "sansSemi", fill: p.ink })}
-    <rect class="blink" x="${curX}" y="48" width="8" height="14" fill="${p.accent}"/>
-    ${micro(p, W - 40, 60, "PLATFORMFIELDMANUAL.COM", { anchor: "end", size: 11, ls: 2.5, family: "mono" })}
-  </g>`;
-  return svgDoc(W, 104, "Current status", body);
-});
-
-
-// ---------------------------------------------------------------- arw side project
-writePanel("arw", (p) => {
-  const H = 172;
-  // A single pane of glass: a small window with meter rows.
-  const wx = 740, wy = 66, ww = 240, wh = 54;
-  const rows = [[0.82, false], [0.55, true], [0.68, false]];
-  let pane = `<g class="fade d3">
-    <rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
-    <rect x="${wx}" y="${wy}" width="${ww}" height="13" fill="${p.panel}" stroke="${p.edge}" stroke-width="1"/>
-    <circle cx="${wx + 10}" cy="${wy + 6.5}" r="2.2" fill="${p.accent}"/>
-    <circle cx="${wx + 22}" cy="${wy + 6.5}" r="2.2" fill="${p.dim}"/>`;
-  rows.forEach(([frac, hot], i) => {
-    const ry = wy + 20 + i * 12;
-    pane += `<rect x="${wx + 12}" y="${ry}" width="${ww - 24}" height="6" fill="${p.panel}"/>`;
-    pane += `<rect ${hot ? `class="pulse" ` : ""}x="${wx + 12}" y="${ry}" width="${(ww - 24) * frac}" height="6" fill="${hot ? p.accent : p.dim}"/>`;
-  });
-  pane += `</g>`;
-
-  const chipLabel = "> VIEW ON GITHUB";
-  const clw = advance(chipLabel, { size: 11, ls: 1.5, family: "sansSemi" });
-  const bw = clw + 28, bh = 28, bx2 = W - 56 - bw, by2 = 122;
-  const body = `
-  ${frame(p, 8, 8, W - 16, H - 16)}
-  ${sectionTab(p, "06", "PROJECTS", "~/06-projects", W)}
-  ${pane}
-  <g class="fade d2">
-    ${text("ARW: an Army retirement workbench. One private pane of glass for", { x: 56, y: 100, size: 15, family: "sans", fill: p.ink })}
-    ${text("the whole transition, on your own computer.", { x: 56, y: 124, size: 15, family: "sans", fill: p.ink })}
-    ${micro(p, 56, 150, "GO \u00B7 LOCAL FIRST \u00B7 AI ADVISOR \u00B7 FREE AND OPEN SOURCE", { size: 10.5, ls: 2.5 })}
-  </g>
-  <g class="fade d4">
-    <rect x="${bx2}" y="${by2}" width="${bw}" height="${bh}" rx="2" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
-    ${text(chipLabel, { x: bx2 + 14, y: by2 + 19, size: 11, ls: 1.5, family: "sansSemi", fill: p.ink })}
-  </g>`;
-  return svgDoc(W, H, "ARW, the Army Retirement Workbench: a side project in Go", body);
-});
-
 console.log("static panels done");
