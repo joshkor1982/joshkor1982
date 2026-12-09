@@ -232,6 +232,40 @@ writePanel("footer", (p) => {
   return svgDoc(W, 104, "Current status", body);
 });
 
+
+// ---------------------------------------------------------------- arw side project
+writePanel("arw", (p) => {
+  const H = 160;
+  // A single pane of glass: a small window with meter rows.
+  const wx = 760, wy = 72, ww = 280, wh = 68;
+  const rows = [[0.82, false], [0.55, true], [0.68, false]];
+  let pane = `<g class="fade d3">
+    <rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
+    <rect x="${wx}" y="${wy}" width="${ww}" height="14" fill="${p.panel}" stroke="${p.edge}" stroke-width="1"/>
+    <circle cx="${wx + 10}" cy="${wy + 7}" r="2.5" fill="${p.accent}"/>
+    <circle cx="${wx + 22}" cy="${wy + 7}" r="2.5" fill="${p.dim}"/>`;
+  rows.forEach(([frac, hot], i) => {
+    const ry = wy + 24 + i * 14;
+    pane += `<rect x="${wx + 12}" y="${ry}" width="${ww - 24}" height="7" fill="${p.panel}"/>`;
+    pane += `<rect ${hot ? `class="pulse" ` : ""}x="${wx + 12}" y="${ry}" width="${(ww - 24) * frac}" height="7" fill="${hot ? p.accent : p.dim}"/>`;
+  });
+  pane += `</g>`;
+
+  const chipLabel = "> VIEW ON GITHUB";
+  const clw = advance(chipLabel, { size: 11, ls: 2 });
+  const body = `
+  ${frame(p, 8, 8, W - 16, H - 16)}
+  ${sectionTab(p, "06", "OFF DUTY", "~/06-arw", W)}
+  ${pane}
+  <g class="fade d2">
+    ${text("ARW: an Army retirement workbench. One private pane of glass for", { x: 56, y: 100, size: 15, fill: p.ink })}
+    ${text("the whole transition, on your own computer.", { x: 56, y: 124, size: 15, fill: p.ink })}
+    ${micro(p, 56, 150, "GO \u00B7 LOCAL FIRST \u00B7 AI ADVISOR \u00B7 FREE AND OPEN SOURCE", { size: 10.5, ls: 2.5 })}
+  </g>
+  ${text(chipLabel, { x: W - 56 - clw, y: 150, size: 11, ls: 2, fill: p.accent, cls: "fade d4" })}`;
+  return svgDoc(W, H, "ARW, the Army Retirement Workbench: a side project in Go", body);
+});
+
 // ---------------------------------------------------------------- link chips
 const chips = [
   ["chip-site", "SITE"],

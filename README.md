@@ -17,6 +17,7 @@
 <a href="https://platformfieldmanual.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/library-dark.svg"/><img src="assets/hud/library-light.svg" width="100%" alt="The Platform Field Manual library: 71 field manuals in 11 categories, readable online, as PDFs and as EPUBs"/></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/telemetry-dark.svg"/><img src="assets/hud/telemetry-light.svg" width="100%" alt="GitHub telemetry: commits, pull requests, reviews and issues over the past year"/></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/systems-dark.svg"/><img src="assets/hud/systems-light.svg" width="100%" alt="Systems: Kubernetes, Go, Rust, PostgreSQL, WireGuard, signed delivery into air gapped networks"/></picture>
+<a href="https://github.com/joshkor1982/retirement-workbench"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/arw-dark.svg"/><img src="assets/hud/arw-light.svg" width="100%" alt="ARW, the Army Retirement Workbench: an AI assisted, local first side project in Go"/></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/footer-dark.svg"/><img src="assets/hud/footer-light.svg" width="100%" alt="Current operation: writing the Platform Field Manual"/></picture>
 
 <div align="center">
