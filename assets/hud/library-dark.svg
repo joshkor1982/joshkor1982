@@ -38,9 +38,9 @@
   <path class="draw" d="M 26 292 L 8 292 L 8 274" stroke="#e05549" stroke-width="2" fill="none"/>
   <path class="draw" d="M 1054 292 L 1072 292 L 1072 274" stroke="#e05549" stroke-width="2" fill="none"/>
   
-  <text class="disp fade" x="40" y="54" font-size="44" fill="#1b232d" font-weight="bold">02</text>
+  <text class="disp fade" x="40" y="54" font-size="44" fill="#1b232d" font-weight="bold">03</text>
   <text class="mono fade" x="112" y="46" font-size="13" letter-spacing="5" fill="#e05549" text-anchor="start">THE LIBRARY</text>
-  <text class="mono fade" x="1040" y="46" font-size="11" letter-spacing="2" fill="#5a6878" text-anchor="end">~/02-library</text>
+  <text class="mono fade" x="1040" y="46" font-size="11" letter-spacing="2" fill="#5a6878" text-anchor="end">~/03-library</text>
   <line class="draw" x1="40" y1="64" x2="1040" y2="64" stroke="#39434f" stroke-width="1"/>
   
     <text class="disp rise d2" x="56" y="168" font-size="64" font-weight="bold" fill="#e8edf2">71</text>

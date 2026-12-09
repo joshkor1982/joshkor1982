@@ -135,7 +135,7 @@ writePanel("telemetry", (p) => {
 
   const body = `
   ${frame(p, 8, 8, W - 16, 444)}
-  ${sectionTab(p, "03", "TELEMETRY", "~/03-telemetry", W)}
+  ${sectionTab(p, "04", "TELEMETRY", "~/04-telemetry", W)}
   ${gauges}
   ${trace}
   ${spectrum}`;

@@ -46,7 +46,7 @@ writePanel("operator", (p) => {
     ["", "partner and edge networks", p.ink],
     ["CREDENTIALS", "M.S. Cyber Security · CKA · CKAD", p.ink],
     ["BACKGROUND", "United States Army", p.ink],
-    ["STATUS", "Writing the Platform Field Manual", p.accent],
+    ["STATUS", "Building the GOAT data fabric", p.accent],
   ];
   let left = "";
   rows.forEach(([label, value, fill], i) => {
@@ -102,7 +102,7 @@ writePanel("library", (p) => {
 
   const body = `
   ${frame(p, 8, 8, W - 16, 284)}
-  ${sectionTab(p, "02", "THE LIBRARY", "~/02-library", W)}
+  ${sectionTab(p, "03", "THE LIBRARY", "~/03-library", W)}
   ${stat(56, "71", "FIELD MANUALS", "d2")}
   ${stat(286, "11", "CATEGORIES", "d3")}
   ${stat(476, "3", "FORMATS", "d4")}
@@ -135,7 +135,7 @@ writePanel("systems", (p) => {
   });
   const body = `
   ${frame(p, 8, 8, W - 16, 304)}
-  ${sectionTab(p, "04", "SYSTEMS", "~/04-systems", W)}
+  ${sectionTab(p, "05", "SYSTEMS", "~/05-systems", W)}
   ${out}`;
   return svgDoc(W, 320, "Systems and tooling", body);
 });
@@ -153,12 +153,30 @@ writePanel("footer", (p) => {
   return svgDoc(W, 104, "Current status", body);
 });
 
+
+// ---------------------------------------------------------------- goat project
+writePanel("goat", (p) => {
+  const body = `
+  ${frame(p, 8, 8, W - 16, 124)}
+  ${sectionTab(p, "02", "GOAT PROJECT", "~/02-goat", W)}
+  <g class="fade d2">
+    <text class="mono" x="56" y="100" font-size="15" fill="${p.ink}">A self hosted data fabric: mesh, pub/sub and zero trust access that keeps working when links fail.</text>
+    ${micro(p, 56, 124, "PRIMARY PROJECT \u00B7 LEAD ENGINEER \u00B7 BUILT IN THE OPEN \u00B7 APACHE 2.0", { size: 10.5, ls: 2.5 })}
+  </g>`;
+  return svgDoc(W, 140, "The GOAT project: a self hosted data fabric built in the open", body);
+});
+
 // ---------------------------------------------------------------- link chips
 const chips = [
   ["chip-site", "SITE"],
   ["chip-library", "THE LIBRARY"],
   ["chip-pdf", "COMPLETE PDF"],
   ["chip-repo", "SITE REPO"],
+  ["chip-goatcore", "GOATCORE"],
+  ["chip-octopod", "OCTO-POD"],
+  ["chip-goatdocs", "GOATDOCS"],
+  ["chip-goatstuff", "GOATSTUFF"],
+  ["chip-goatenv", "GOATENV"],
 ];
 for (const [name, label] of chips) {
   writePanel(name, (p) => {
