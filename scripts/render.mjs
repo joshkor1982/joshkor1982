@@ -89,7 +89,7 @@ writePanel("goat", (p) => {
   ${sectionTab(p, "02", "GOAT PROJECT", "~/02-goat", W)}
   <g class="fade d2">
     ${text("A self hosted data fabric: mesh, pub/sub and zero trust access that keeps working when links fail.", { x: 56, y: 100, size: 15, fill: p.ink })}
-    ${micro(p, 56, 122, "PRIMARY PROJECT · LEAD ENGINEER · BUILT IN THE OPEN · APACHE 2.0", { size: 10.5, ls: 2.5 })}
+    ${micro(p, 56, 122, "PRIMARY PROJECT · LEAD ENGINEER · 20+ ORG REPOS THIS YEAR · APACHE 2.0", { size: 10.5, ls: 2.5 })}
   </g>`;
   return svgDoc(W, 140, "The GOAT project: a self hosted data fabric built in the open", body);
 });
@@ -177,6 +177,7 @@ const chips = [
   ["chip-goatdocs", "GOATDOCS"],
   ["chip-goatstuff", "GOATSTUFF"],
   ["chip-goatenv", "GOATENV"],
+  ["chip-org", "ALL ORG REPOS"],
 ];
 for (const [name, label] of chips) {
   writePanel(name, (p) => {

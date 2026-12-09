@@ -21,6 +21,7 @@ const QUERY = `query($login: String!) {
       nodes { languages(first: 6, orderBy: {field: SIZE, direction: DESC}) { edges { size node { name } } } }
     }
     contributionsCollection {
+      totalRepositoriesWithContributedPullRequests
       totalCommitContributions
       totalPullRequestContributions
       totalPullRequestReviewContributions
@@ -53,6 +54,7 @@ const topLangs = Object.entries(langs).sort((a, b) => b[1] - a[1]).slice(0, 6);
 const langTotal = topLangs.reduce((s, [, v]) => s + v, 0) || 1;
 
 const stats = {
+  repos: c.totalRepositoriesWithContributedPullRequests,
   commits: c.totalCommitContributions,
   pullRequests: c.totalPullRequestContributions,
   reviews: c.totalPullRequestReviewContributions,
@@ -83,11 +85,12 @@ writePanel("telemetry", (p) => {
     ["PULL REQUESTS", stats.pullRequests],
     ["REVIEWS", stats.reviews],
     ["ISSUES", stats.issues],
+    ["REPOS", stats.repos],
   ];
   const gMax = Math.max(...gaugesSpec.map(([, v]) => v)) * 1.1 || 1;
   let gauges = "";
   gaugesSpec.forEach(([label, value], i) => {
-    const cx = 170 + i * 250, cy = 158, r = 58;
+    const cx = 120 + i * 210, cy = 158, r = 56;
     const frac = Math.min(value / gMax, 1);
     gauges += `
     <g class="fade d${i + 2}">

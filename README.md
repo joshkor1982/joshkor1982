@@ -19,6 +19,7 @@
 <a href="https://github.com/USAREUR-AF/goatdocs"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/chip-goatdocs-dark.svg"/><img src="assets/hud/chip-goatdocs-light.svg" alt="goatdocs"/></picture></a>
 <a href="https://github.com/USAREUR-AF/goatstuff"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/chip-goatstuff-dark.svg"/><img src="assets/hud/chip-goatstuff-light.svg" alt="goatstuff"/></picture></a>
 <a href="https://github.com/USAREUR-AF/goatenv"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/chip-goatenv-dark.svg"/><img src="assets/hud/chip-goatenv-light.svg" alt="goatenv"/></picture></a>
+<a href="https://github.com/orgs/USAREUR-AF/repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/chip-org-dark.svg"/><img src="assets/hud/chip-org-light.svg" alt="All 40 organization repositories"/></picture></a>
 
 </div>
 
