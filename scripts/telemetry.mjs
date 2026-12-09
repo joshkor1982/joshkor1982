@@ -134,7 +134,7 @@ writePanel("telemetry", (p) => {
   });
   const legend = stats.languages.map((l) => `${l.name.toUpperCase()} ${l.pct}`).join(" · ");
   spectrum += `${micro(p, bx, sy + 32, legend, { size: 10.5, ls: 2 })}
-    ${micro(p, bx + bw, sy + 32, `SOURCE GITHUB // ${stats.refreshed}`, { anchor: "end", size: 10, ls: 2, fill: p.dim })}</g>`;
+    ${micro(p, bx + bw, sy + 32, `SOURCE GITHUB // ${stats.refreshed}`, { anchor: "end", size: 10, ls: 2, fill: p.dim, family: "mono" })}</g>`;
 
   const body = `
   ${frame(p, 8, 8, W - 16, 456)}

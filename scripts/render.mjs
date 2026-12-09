@@ -19,12 +19,12 @@ writePanel("header", (p) => {
   <line class="draw d1" x1="40" y1="58" x2="${W - 40}" y2="58" stroke="${p.line}" stroke-width="1"/>
 
   ${text("JOSHUA MILLETT", { x: 40, y: 138, size: 58, ls: 2, family: "disp", fill: p.ink, cls: "rise d2" })}
-  ${text("PLATFORM ENGINEER @ GEO OPEN ARCHITECTURE TRANSFORMATION [GOAT]", { x: 40, y: 172, size: 16, ls: 1, fill: p.muted, cls: "fade d3" })}
+  ${text("PLATFORM ENGINEER @ GEO OPEN ARCHITECTURE TRANSFORMATION [GOAT]", { x: 40, y: 172, size: 16, ls: 1.5, family: "sans", fill: p.muted, cls: "fade d3" })}
 
   <g class="fade d4">
     ${micro(p, 40, 212, "FOCUS", { fill: p.accent, size: 12, ls: 2 })}
     ${marker(focusX, 208, p.accent)}
-    ${text("DATA INFRASTRUCTURE WHERE THE NETWORK DOES NOT COOPERATE", { x: focusX + 18, y: 212, size: 12.5, ls: 1, fill: p.ink })}
+    ${text("DATA INFRASTRUCTURE WHERE THE NETWORK DOES NOT COOPERATE", { x: focusX + 18, y: 212, size: 12.5, ls: 1.5, family: "sansSemi", fill: p.ink })}
   </g>
 
   ${ticks(p, 40, 248, W - 80)}
@@ -51,7 +51,7 @@ writePanel("about", (p) => {
     const y = 112 + i * 34;
     const cls = `d${Math.min(i + 2, 8)}`;
     if (label) left += micro(p, 56, y, label, { size: 11, ls: 2, cls: `fade ${cls}` });
-    left += text(value, { x: 196, y, size: 15, fill, cls: `rise ${cls}` });
+    left += text(value, { x: 196, y, size: 15, family: "sans", fill, cls: `rise ${cls}` });
   });
 
   const cx = 866, cy = 196, r = 104;
@@ -87,7 +87,7 @@ writePanel("about", (p) => {
 // README places inside it, and a closing bracket strip.
 writePanel("goat-top", (p) => {
   const H = 168;
-  const mx = 886, my = 106, R = 42;
+  const mx = 886, my = 114, R = 36;
   const ring = [...Array(6)].map((_, i) => {
     const a = (Math.PI / 3) * i - Math.PI / 6;
     return [mx + R * Math.cos(a), my + R * Math.sin(a)];
@@ -112,12 +112,10 @@ writePanel("goat-top", (p) => {
   <path d="${shape}" fill="url(#gtg)"/>
   <rect x="8" y="8" width="${W - 16}" height="${H - 8}" fill="url(#gtd)" clip-path="url(#gtc)" opacity="0.55"/>
   <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>
-  ${bracket(p, 8, 8, 1, 1, 22)}
-  ${bracket(p, W - 8, 8, -1, 1, 22)}
   ${sectionTab(p, "02", "GOAT PROJECT", "~/02-goat", W)}
   <g class="fade d2">
-    ${text("A self hosted data fabric: mesh, pub/sub and zero", { x: 56, y: 104, size: 15, fill: p.ink })}
-    ${text("trust access that keeps working when links fail.", { x: 56, y: 128, size: 15, fill: p.ink })}
+    ${text("A self hosted data fabric: mesh, pub/sub and zero", { x: 56, y: 104, size: 15, family: "sans", fill: p.ink })}
+    ${text("trust access that keeps working when links fail.", { x: 56, y: 128, size: 15, family: "sans", fill: p.ink })}
     ${micro(p, 56, 156, "PRIMARY PROJECT \u00B7 LEAD ENGINEER \u00B7 20+ ORG REPOS THIS YEAR", { size: 10.5, ls: 2.5 })}
   </g>
   ${mesh}`;
@@ -128,9 +126,7 @@ writePanel("goat-bottom", (p) => {
   const shape = `M 8 0 L ${W - 8} 0 L ${W - 8} 28 L 8 28 Z`;
   const body = `
   <path d="${shape}" fill="${p.panel}"/>
-  <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>
-  ${bracket(p, 8, 28, 1, -1, 22)}
-  ${bracket(p, W - 8, 28, -1, -1, 22)}`;
+  <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>`;
   return svgDoc(W, 36, "", body);
 });
 
@@ -157,11 +153,10 @@ for (const [name, label, sw] of SLOTS) {
     const bx = cx - cw / 2;
     const body = `
     <rect width="${sw}" height="56" fill="${p.panel}"/>
-    <rect x="${bx}" y="12" width="${cw}" height="32" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
-    ${bracket(p, bx, 12, 1, 1, 8)}${bracket(p, bx + cw, 12, -1, 1, 8)}${bracket(p, bx, 44, 1, -1, 8)}${bracket(p, bx + cw, 44, -1, -1, 8)}
+    <rect x="${bx}" y="12" width="${cw}" height="32" rx="2" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
     <g class="fade">
-      ${text("> ", { x: x0, y: 32, size, ls, fill: p.accent })}
-      ${text(label, { x: x0 + aw, y: 32, size, ls, fill: p.ink })}
+      ${text("> ", { x: x0, y: 32, size, ls, family: "sansSemi", fill: p.accent })}
+      ${text(label, { x: x0 + aw, y: 32, size, ls, family: "sansSemi", fill: p.ink })}
     </g>`;
     return svgDoc(sw, 56, label, body);
   });
@@ -188,12 +183,11 @@ writePanel("library-top", (p) => {
   <path d="${shape}" fill="url(#ltg)"/>
   <rect x="8" y="8" width="${W - 16}" height="${H - 8}" fill="url(#ltd)" clip-path="url(#ltc)" opacity="0.55"/>
   <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>
-  ${bracket(p, 8, 8, 1, 1, 22)}
-  ${bracket(p, W - 8, 8, -1, 1, 22)}
   ${sectionTab(p, "03", "THE LIBRARY", "~/03-library", W)}
   ${stat(56, "71", "FIELD MANUALS", "d2")}
   ${stat(286, "11", "CATEGORIES", "d3")}
   ${stat(476, "3", "FORMATS", "d4")}
+  ${text("Field manuals for platform engineers at the edge.", { x: 56, y: 232, size: 15, family: "sans", fill: p.ink, cls: "fade d5" })}
   ${shelf}`;
   return svgDoc(W, H, "The Platform Field Manual library: 71 manuals, 11 categories", body);
 });
@@ -229,15 +223,15 @@ writePanel("footer", (p) => {
   const opX = 40 + advance("CURRENT OPERATION", { size: 12, ls: 2 }) + 10;
   const msg = "WRITING THE PLATFORM FIELD MANUAL";
   const msgX = opX + 18;
-  const curX = msgX + advance(msg, { size: 13, ls: 1.5 }) + 10;
+  const curX = msgX + advance(msg, { size: 13, ls: 1.5, family: "sansSemi" }) + 10;
   const body = `
   ${frame(p, 8, 8, W - 16, 88)}
   <g class="fade d1">
     ${micro(p, 40, 60, "CURRENT OPERATION", { fill: p.accent, size: 12, ls: 2 })}
     ${marker(opX, 56, p.accent)}
-    ${text(msg, { x: msgX, y: 60, size: 13, ls: 1.5, fill: p.ink })}
+    ${text(msg, { x: msgX, y: 60, size: 13, ls: 1.5, family: "sansSemi", fill: p.ink })}
     <rect class="blink" x="${curX}" y="48" width="8" height="14" fill="${p.accent}"/>
-    ${micro(p, W - 40, 60, "PLATFORMFIELDMANUAL.COM", { anchor: "end", size: 11, ls: 2.5 })}
+    ${micro(p, W - 40, 60, "PLATFORMFIELDMANUAL.COM", { anchor: "end", size: 11, ls: 2.5, family: "mono" })}
   </g>`;
   return svgDoc(W, 104, "Current status", body);
 });
@@ -247,32 +241,36 @@ writePanel("footer", (p) => {
 writePanel("arw", (p) => {
   const H = 172;
   // A single pane of glass: a small window with meter rows.
-  const wx = 760, wy = 72, ww = 280, wh = 68;
+  const wx = 740, wy = 66, ww = 240, wh = 54;
   const rows = [[0.82, false], [0.55, true], [0.68, false]];
   let pane = `<g class="fade d3">
     <rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
-    <rect x="${wx}" y="${wy}" width="${ww}" height="14" fill="${p.panel}" stroke="${p.edge}" stroke-width="1"/>
-    <circle cx="${wx + 10}" cy="${wy + 7}" r="2.5" fill="${p.accent}"/>
-    <circle cx="${wx + 22}" cy="${wy + 7}" r="2.5" fill="${p.dim}"/>`;
+    <rect x="${wx}" y="${wy}" width="${ww}" height="13" fill="${p.panel}" stroke="${p.edge}" stroke-width="1"/>
+    <circle cx="${wx + 10}" cy="${wy + 6.5}" r="2.2" fill="${p.accent}"/>
+    <circle cx="${wx + 22}" cy="${wy + 6.5}" r="2.2" fill="${p.dim}"/>`;
   rows.forEach(([frac, hot], i) => {
-    const ry = wy + 24 + i * 14;
-    pane += `<rect x="${wx + 12}" y="${ry}" width="${ww - 24}" height="7" fill="${p.panel}"/>`;
-    pane += `<rect ${hot ? `class="pulse" ` : ""}x="${wx + 12}" y="${ry}" width="${(ww - 24) * frac}" height="7" fill="${hot ? p.accent : p.dim}"/>`;
+    const ry = wy + 20 + i * 12;
+    pane += `<rect x="${wx + 12}" y="${ry}" width="${ww - 24}" height="6" fill="${p.panel}"/>`;
+    pane += `<rect ${hot ? `class="pulse" ` : ""}x="${wx + 12}" y="${ry}" width="${(ww - 24) * frac}" height="6" fill="${hot ? p.accent : p.dim}"/>`;
   });
   pane += `</g>`;
 
   const chipLabel = "> VIEW ON GITHUB";
-  const clw = advance(chipLabel, { size: 11, ls: 2 });
+  const clw = advance(chipLabel, { size: 11, ls: 1.5, family: "sansSemi" });
+  const bw = clw + 28, bh = 28, bx2 = W - 56 - bw, by2 = 122;
   const body = `
   ${frame(p, 8, 8, W - 16, H - 16)}
   ${sectionTab(p, "06", "PROJECTS", "~/06-projects", W)}
   ${pane}
   <g class="fade d2">
-    ${text("ARW: an Army retirement workbench. One private pane of glass for", { x: 56, y: 100, size: 15, fill: p.ink })}
-    ${text("the whole transition, on your own computer.", { x: 56, y: 124, size: 15, fill: p.ink })}
+    ${text("ARW: an Army retirement workbench. One private pane of glass for", { x: 56, y: 100, size: 15, family: "sans", fill: p.ink })}
+    ${text("the whole transition, on your own computer.", { x: 56, y: 124, size: 15, family: "sans", fill: p.ink })}
     ${micro(p, 56, 150, "GO \u00B7 LOCAL FIRST \u00B7 AI ADVISOR \u00B7 FREE AND OPEN SOURCE", { size: 10.5, ls: 2.5 })}
   </g>
-  ${text(chipLabel, { x: W - 56 - clw, y: 150, size: 11, ls: 2, fill: p.accent, cls: "fade d4" })}`;
+  <g class="fade d4">
+    <rect x="${bx2}" y="${by2}" width="${bw}" height="${bh}" rx="2" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
+    ${text(chipLabel, { x: bx2 + 14, y: by2 + 19, size: 11, ls: 1.5, family: "sansSemi", fill: p.ink })}
+  </g>`;
   return svgDoc(W, H, "ARW, the Army Retirement Workbench: a side project in Go", body);
 });
 

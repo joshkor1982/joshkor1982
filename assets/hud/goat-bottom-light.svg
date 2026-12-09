@@ -26,6 +26,4 @@
 
   <path d="M 8 0 L 1072 0 L 1072 28 L 8 28 Z" fill="#f6f8fa"/>
   <path d="M 8 0 L 1072 0 L 1072 28 L 8 28 Z" fill="none" stroke="#d7dde3" stroke-width="1"/>
-  <path class="draw" d="M 30 28 L 8 28 L 8 6" stroke="#9d3a35" stroke-width="2" fill="none"/>
-  <path class="draw" d="M 1050 28 L 1072 28 L 1072 6" stroke="#9d3a35" stroke-width="2" fill="none"/>
 </svg>
