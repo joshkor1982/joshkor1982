@@ -21,7 +21,7 @@ writePanel("header", (p) => {
     <text class="disp" x="40" y="138" font-size="58" font-weight="bold" letter-spacing="2" fill="${p.ink}">JOSHUA MILLETT</text>
   </g>
   <g class="fade d3">
-    <text class="mono" x="40" y="172" font-size="16" letter-spacing="1" fill="${p.muted}">PLATFORM ENGINEER // DISCONNECTED + PARTNER + EDGE NETWORKS</text>
+    <text class="mono" x="40" y="172" font-size="16" letter-spacing="1" fill="${p.muted}">PLATFORM ENGINEER @ GEO OPEN ARCHITECTURE TRANSFORMATION [GOAT]</text>
   </g>
 
   <g class="fade d4">
