@@ -5,7 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { writePanel, svgDoc, frame, micro, sectionTab, esc, ROOT } from "./lib.mjs";
+import { writePanel, svgDoc, frame, micro, text, sectionTab, ROOT } from "./lib.mjs";
 
 const LOGIN = process.env.GITHUB_USERNAME || "joshkor1982";
 const W = 1080;
@@ -93,7 +93,7 @@ writePanel("telemetry", (p) => {
     <g class="fade d${i + 2}">
       <path d="${arc(cx, cy, r, 225, 495)}" stroke="${p.ghost}" stroke-width="8" fill="none"/>
       <path class="draw d${i + 2}" d="${arc(cx, cy, r, 225, 225 + 270 * frac)}" stroke="${p.accent}" stroke-width="8" stroke-linecap="butt" fill="none"/>
-      <text class="disp" x="${cx}" y="${cy + 10}" font-size="30" font-weight="bold" text-anchor="middle" fill="${p.ink}">${value}</text>
+      ${text(String(value), { x: cx, y: cy + 10, size: 30, family: "disp", fill: p.ink, anchor: "middle" })}
       ${micro(p, cx, cy + 92, label, { anchor: "middle", size: 10.5, ls: 2.5 })}
     </g>`;
   });

@@ -1,13 +1,14 @@
-// Renders the static HUD panels (header, operator, library, systems, footer,
-// link chips) in light and dark. The telemetry panel is rendered separately by
-// telemetry.mjs because it depends on live GitHub data.
-import { writePanel, svgDoc, frame, micro, ticks, sectionTab, esc } from "./lib.mjs";
+// Renders the static HUD panels (header, operator, goat, library, systems,
+// footer, link chips) in light and dark, all text as outlines of the site
+// faces. The telemetry panel is rendered separately by telemetry.mjs because
+// it depends on live GitHub data.
+import { writePanel, svgDoc, frame, micro, text, advance, marker, ticks, sectionTab } from "./lib.mjs";
 
 const W = 1080;
-const chW = (size, ls = 0) => size * 0.602 + ls;
 
 // ---------------------------------------------------------------- header
 writePanel("header", (p) => {
+  const focusX = 40 + advance("FOCUS", { size: 12, ls: 2 }) + 10;
   const body = `
   ${frame(p, 8, 8, W - 16, 284, { arm: 22 })}
   <g class="fade d1">
@@ -17,16 +18,13 @@ writePanel("header", (p) => {
   </g>
   <line class="draw d1" x1="40" y1="58" x2="${W - 40}" y2="58" stroke="${p.line}" stroke-width="1"/>
 
-  <g class="rise d2">
-    <text class="disp" x="40" y="138" font-size="58" font-weight="bold" letter-spacing="2" fill="${p.ink}">JOSHUA MILLETT</text>
-  </g>
-  <g class="fade d3">
-    <text class="mono" x="40" y="172" font-size="16" letter-spacing="1" fill="${p.muted}">PLATFORM ENGINEER @ GEO OPEN ARCHITECTURE TRANSFORMATION [GOAT]</text>
-  </g>
+  ${text("JOSHUA MILLETT", { x: 40, y: 138, size: 58, ls: 2, family: "disp", fill: p.ink, cls: "rise d2" })}
+  ${text("PLATFORM ENGINEER @ GEO OPEN ARCHITECTURE TRANSFORMATION [GOAT]", { x: 40, y: 172, size: 16, ls: 1, fill: p.muted, cls: "fade d3" })}
 
   <g class="fade d4">
-    ${micro(p, 40, 212, "FOCUS ▸", { fill: p.accent, size: 12, ls: 2 })}
-    <text class="mono" x="118" y="212" font-size="12.5" letter-spacing="1" fill="${p.ink}">DATA INFRASTRUCTURE WHERE THE NETWORK DOES NOT COOPERATE</text>
+    ${micro(p, 40, 212, "FOCUS", { fill: p.accent, size: 12, ls: 2 })}
+    ${marker(focusX, 208, p.accent)}
+    ${text("DATA INFRASTRUCTURE WHERE THE NETWORK DOES NOT COOPERATE", { x: focusX + 18, y: 212, size: 12.5, ls: 1, fill: p.ink })}
   </g>
 
   ${ticks(p, 40, 248, W - 80)}
@@ -34,7 +32,7 @@ writePanel("header", (p) => {
     ${micro(p, 40, 272, "FIELD MANUALS · SIGNED OSS · EDGE KUBERNETES", { size: 10.5, ls: 2.5 })}
     ${micro(p, W - 40, 272, "M.S. CYBER SECURITY / CKA / CKAD", { anchor: "end", size: 10.5, ls: 2.5 })}
   </g>`;
-  return svgDoc(W, 300, "Joshua Millett, platform engineer", body);
+  return svgDoc(W, 300, "Joshua Millett, platform engineer at Geo Open Architecture Transformation (GOAT)", body);
 });
 
 // ---------------------------------------------------------------- operator
@@ -51,8 +49,9 @@ writePanel("operator", (p) => {
   let left = "";
   rows.forEach(([label, value, fill], i) => {
     const y = 112 + i * 34;
-    if (label) left += micro(p, 56, y, label, { size: 11, ls: 2, cls: `fade d${Math.min(i + 2, 8)}` });
-    left += `<text class="mono rise d${Math.min(i + 2, 8)}" x="196" y="${y}" font-size="15" fill="${fill}">${esc(value)}</text>`;
+    const cls = `d${Math.min(i + 2, 8)}`;
+    if (label) left += micro(p, 56, y, label, { size: 11, ls: 2, cls: `fade ${cls}` });
+    left += text(value, { x: 196, y, size: 15, fill, cls: `rise ${cls}` });
   });
 
   const cx = 866, cy = 196, r = 104;
@@ -83,19 +82,28 @@ writePanel("operator", (p) => {
   return svgDoc(W, 340, "Operator profile", body);
 });
 
+// ---------------------------------------------------------------- goat project
+writePanel("goat", (p) => {
+  const body = `
+  ${frame(p, 8, 8, W - 16, 124)}
+  ${sectionTab(p, "02", "GOAT PROJECT", "~/02-goat", W)}
+  <g class="fade d2">
+    ${text("A self hosted data fabric: mesh, pub/sub and zero trust access that keeps working when links fail.", { x: 56, y: 100, size: 15, fill: p.ink })}
+    ${micro(p, 56, 122, "PRIMARY PROJECT · LEAD ENGINEER · BUILT IN THE OPEN · APACHE 2.0", { size: 10.5, ls: 2.5 })}
+  </g>`;
+  return svgDoc(W, 140, "The GOAT project: a self hosted data fabric built in the open", body);
+});
+
 // ---------------------------------------------------------------- library
 writePanel("library", (p) => {
   const stat = (x, n, label, cls) => `
-    <text class="disp rise ${cls}" x="${x}" y="168" font-size="64" font-weight="bold" fill="${p.ink}">${n}</text>
+    ${text(n, { x, y: 168, size: 64, family: "disp", fill: p.ink, cls: `rise ${cls}` })}
     ${micro(p, x + 2, 194, label, { size: 11, ls: 3, cls: `fade ${cls}` })}`;
-
-  // Abstract shelf: book spines of varied height, one accent spine.
   const heights = [52, 64, 46, 70, 58, 50, 66, 44, 60, 54, 68, 48, 62, 56];
   let shelf = `<g class="rise d5">`;
   heights.forEach((h, i) => {
     const x = 700 + i * 24;
-    const accentSpine = i === 4;
-    shelf += `<rect x="${x}" y="${206 - h}" width="16" height="${h}" fill="${accentSpine ? p.accent : p.ghost}" stroke="${p.edge}" stroke-width="1"/>`;
+    shelf += `<rect x="${x}" y="${206 - h}" width="16" height="${h}" fill="${i === 4 ? p.accent : p.ghost}" stroke="${p.edge}" stroke-width="1"/>`;
   });
   shelf += `<line x1="696" y1="208" x2="1040" y2="208" stroke="${p.dim}" stroke-width="2"/>
     ${micro(p, 1040, 232, "ONE MANUAL PER TOOL", { anchor: "end", size: 10, ls: 3 })}</g>`;
@@ -128,7 +136,7 @@ writePanel("systems", (p) => {
     const y = 110 + i * 40;
     const cls = `d${Math.min(i + 2, 8)}`;
     out += micro(p, 56, y, label, { size: 11, ls: 2, cls: `fade ${cls}` });
-    out += `<text class="mono rise ${cls}" x="226" y="${y}" font-size="15" fill="${p.ink}">${esc(items)}</text>`;
+    out += text(items, { x: 226, y, size: 15, fill: p.ink, cls: `rise ${cls}` });
     for (let s = 0; s < 5; s++) {
       out += `<rect class="fade ${cls}" x="${920 + s * 22}" y="${y - 10}" width="16" height="10" fill="${s < level ? p.accent : p.ghost}" stroke="${p.edge}" stroke-width="1"/>`;
     }
@@ -142,28 +150,20 @@ writePanel("systems", (p) => {
 
 // ---------------------------------------------------------------- footer
 writePanel("footer", (p) => {
+  const opX = 40 + advance("CURRENT OPERATION", { size: 12, ls: 2 }) + 10;
+  const msg = "WRITING THE PLATFORM FIELD MANUAL";
+  const msgX = opX + 18;
+  const curX = msgX + advance(msg, { size: 13, ls: 1.5 }) + 10;
   const body = `
   ${frame(p, 8, 8, W - 16, 88)}
   <g class="fade d1">
-    ${micro(p, 40, 60, "CURRENT OPERATION ▸", { fill: p.accent, size: 12, ls: 2 })}
-    <text class="mono" x="248" y="60" font-size="13" letter-spacing="1.5" fill="${p.ink}">WRITING THE PLATFORM FIELD MANUAL</text>
-    <rect class="blink" x="570" y="48" width="8" height="14" fill="${p.accent}"/>
+    ${micro(p, 40, 60, "CURRENT OPERATION", { fill: p.accent, size: 12, ls: 2 })}
+    ${marker(opX, 56, p.accent)}
+    ${text(msg, { x: msgX, y: 60, size: 13, ls: 1.5, fill: p.ink })}
+    <rect class="blink" x="${curX}" y="48" width="8" height="14" fill="${p.accent}"/>
     ${micro(p, W - 40, 60, "PLATFORMFIELDMANUAL.COM", { anchor: "end", size: 11, ls: 2.5 })}
   </g>`;
   return svgDoc(W, 104, "Current status", body);
-});
-
-
-// ---------------------------------------------------------------- goat project
-writePanel("goat", (p) => {
-  const body = `
-  ${frame(p, 8, 8, W - 16, 124)}
-  ${sectionTab(p, "02", "GOAT PROJECT", "~/02-goat", W)}
-  <g class="fade d2">
-    <text class="mono" x="56" y="100" font-size="15" fill="${p.ink}">A self hosted data fabric: mesh, pub/sub and zero trust access that keeps working when links fail.</text>
-    ${micro(p, 56, 124, "PRIMARY PROJECT \u00B7 LEAD ENGINEER \u00B7 BUILT IN THE OPEN \u00B7 APACHE 2.0", { size: 10.5, ls: 2.5 })}
-  </g>`;
-  return svgDoc(W, 140, "The GOAT project: a self hosted data fabric built in the open", body);
 });
 
 // ---------------------------------------------------------------- link chips
@@ -181,11 +181,16 @@ const chips = [
 for (const [name, label] of chips) {
   writePanel(name, (p) => {
     const size = 12, ls = 3;
-    const textW = (label.length + 2) * chW(size, ls);
-    const w = Math.round(textW + 44);
+    const aw = advance("> ", { size, ls });
+    const lw = advance(label, { size, ls });
+    const w = Math.round(aw + lw + 44);
+    const x0 = (w - aw - lw) / 2;
     const body = `
     ${frame(p, 2, 2, w - 4, 36, { arm: 9 })}
-    <text class="mono fade" x="${w / 2}" y="24" font-size="${size}" letter-spacing="${ls}" text-anchor="middle" fill="${p.ink}"><tspan fill="${p.accent}">&gt; </tspan>${esc(label)}</text>`;
+    <g class="fade">
+      ${text("> ", { x: x0, y: 24, size, ls, fill: p.accent })}
+      ${text(label, { x: x0 + aw, y: 24, size, ls, fill: p.ink })}
+    </g>`;
     return svgDoc(w, 40, label, body);
   });
 }
