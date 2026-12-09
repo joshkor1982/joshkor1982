@@ -1,0 +1,36 @@
+<svg viewBox="0 0 187 40" width="187" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="COMPLETE PDF">
+
+  <style>
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hudDraw 1.2s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes hudDraw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: hudRise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes hudRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade { opacity: 0; animation: hudFade .6s ease forwards; }
+    @keyframes hudFade { to { opacity: 1; } }
+    .blink { animation: hudBlink 1.6s steps(1) infinite; }
+    @keyframes hudBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+    .spin { animation: hudSpin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hudSpin { to { transform: rotate(360deg); } }
+    .pulse { animation: hudPulse 2.2s ease-in-out infinite; }
+    @keyframes hudPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .d1 { animation-delay: .15s } .d2 { animation-delay: .35s } .d3 { animation-delay: .55s }
+    .d4 { animation-delay: .75s } .d5 { animation-delay: .95s } .d6 { animation-delay: 1.15s }
+    .d7 { animation-delay: 1.35s } .d8 { animation-delay: 1.55s }
+    @media (prefers-reduced-motion: reduce) {
+      .draw, .rise, .fade, .blink, .spin, .pulse { animation: none; }
+      .draw { stroke-dashoffset: 0; }
+      .rise, .fade { opacity: 1; }
+      .pulse { opacity: .6; }
+    }
+  </style>
+
+    
+  <rect x="2" y="2" width="183" height="36" fill="#f6f8fa"/>
+  <rect x="2" y="2" width="183" height="36" fill="none" stroke="#d7dde3" stroke-width="1"/>
+  <path class="draw" d="M 11 2 L 2 2 L 2 11" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 176 2 L 185 2 L 185 11" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 11 38 L 2 38 L 2 29" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 176 38 L 185 38 L 185 29" stroke="#9d3a35" stroke-width="2" fill="none"/>
+    <text class="mono fade" x="93.5" y="24" font-size="12" letter-spacing="3" text-anchor="middle" fill="#1a2129"><tspan fill="#9d3a35">&gt; </tspan>COMPLETE PDF</text>
+</svg>

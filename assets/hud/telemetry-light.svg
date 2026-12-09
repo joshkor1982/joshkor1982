@@ -1,0 +1,75 @@
+<svg viewBox="0 0 1080 460" width="1080" height="460" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub telemetry: activity over the past year">
+
+  <style>
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hudDraw 1.2s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes hudDraw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: hudRise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes hudRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade { opacity: 0; animation: hudFade .6s ease forwards; }
+    @keyframes hudFade { to { opacity: 1; } }
+    .blink { animation: hudBlink 1.6s steps(1) infinite; }
+    @keyframes hudBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+    .spin { animation: hudSpin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hudSpin { to { transform: rotate(360deg); } }
+    .pulse { animation: hudPulse 2.2s ease-in-out infinite; }
+    @keyframes hudPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .d1 { animation-delay: .15s } .d2 { animation-delay: .35s } .d3 { animation-delay: .55s }
+    .d4 { animation-delay: .75s } .d5 { animation-delay: .95s } .d6 { animation-delay: 1.15s }
+    .d7 { animation-delay: 1.35s } .d8 { animation-delay: 1.55s }
+    @media (prefers-reduced-motion: reduce) {
+      .draw, .rise, .fade, .blink, .spin, .pulse { animation: none; }
+      .draw { stroke-dashoffset: 0; }
+      .rise, .fade { opacity: 1; }
+      .pulse { opacity: .6; }
+    }
+  </style>
+
+  
+  <rect x="8" y="8" width="1064" height="444" fill="#f6f8fa"/>
+  <rect x="8" y="8" width="1064" height="444" fill="none" stroke="#d7dde3" stroke-width="1"/>
+  <path class="draw" d="M 26 8 L 8 8 L 8 26" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 1054 8 L 1072 8 L 1072 26" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 26 452 L 8 452 L 8 434" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 1054 452 L 1072 452 L 1072 434" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  
+  <text class="mono fade" x="40" y="54" font-size="44" fill="#e9edf1" font-weight="bold">03</text>
+  <text class="mono fade" x="112" y="46" font-size="13" letter-spacing="5" fill="#9d3a35" text-anchor="start">TELEMETRY</text>
+  <text class="mono fade" x="1040" y="46" font-size="11" letter-spacing="2" fill="#8b97a5" text-anchor="end">~/03-telemetry</text>
+  <line class="draw" x1="40" y1="64" x2="1040" y2="64" stroke="#c9d1d9" stroke-width="1"/>
+  
+    <g class="fade d2">
+      <path d="M 128.99 199.01 A 58 58 0 1 1 211.01 199.01" stroke="#e9edf1" stroke-width="8" fill="none"/>
+      <path class="draw d2" d="M 128.99 199.01 A 58 58 0 1 1 227.04 147.48" stroke="#9d3a35" stroke-width="8" stroke-linecap="butt" fill="none"/>
+      <text class="mono" x="170" y="168" font-size="30" font-weight="bold" text-anchor="middle" fill="#1a2129">118</text>
+      <text class="mono fade" x="170" y="250" font-size="10.5" letter-spacing="2.5" fill="#5a6878" text-anchor="middle">COMMITS</text>
+    </g>
+    <g class="fade d3">
+      <path d="M 378.99 199.01 A 58 58 0 1 1 461.01 199.01" stroke="#e9edf1" stroke-width="8" fill="none"/>
+      <path class="draw d3" d="M 378.99 199.01 A 58 58 0 1 1 474.34 178.27" stroke="#9d3a35" stroke-width="8" stroke-linecap="butt" fill="none"/>
+      <text class="mono" x="420" y="168" font-size="30" font-weight="bold" text-anchor="middle" fill="#1a2129">135</text>
+      <text class="mono fade" x="420" y="250" font-size="10.5" letter-spacing="2.5" fill="#5a6878" text-anchor="middle">PULL REQUESTS</text>
+    </g>
+    <g class="fade d4">
+      <path d="M 628.99 199.01 A 58 58 0 1 1 711.01 199.01" stroke="#e9edf1" stroke-width="8" fill="none"/>
+      <path class="draw d4" d="M 628.99 199.01 A 58 58 0 0 1 636.73 110.49" stroke="#9d3a35" stroke-width="8" stroke-linecap="butt" fill="none"/>
+      <text class="mono" x="670" y="168" font-size="30" font-weight="bold" text-anchor="middle" fill="#1a2129">55</text>
+      <text class="mono fade" x="670" y="250" font-size="10.5" letter-spacing="2.5" fill="#5a6878" text-anchor="middle">REVIEWS</text>
+    </g>
+    <g class="fade d5">
+      <path d="M 878.99 199.01 A 58 58 0 1 1 961.01 199.01" stroke="#e9edf1" stroke-width="8" fill="none"/>
+      <path class="draw d5" d="M 878.99 199.01 A 58 58 0 0 1 877.08 118.99" stroke="#9d3a35" stroke-width="8" stroke-linecap="butt" fill="none"/>
+      <text class="mono" x="920" y="168" font-size="30" font-weight="bold" text-anchor="middle" fill="#1a2129">48</text>
+      <text class="mono fade" x="920" y="250" font-size="10.5" letter-spacing="2.5" fill="#5a6878" text-anchor="middle">ISSUES</text>
+    </g>
+  
+  <g class="fade d5">
+    <text class="mono fade" x="56" y="270" font-size="10.5" letter-spacing="2.5" fill="#5a6878" text-anchor="start">ACTIVITY // LAST 26 WEEKS</text>
+    <text class="mono fade" x="1024" y="270" font-size="10.5" letter-spacing="2.5" fill="#9d3a35" text-anchor="end">361 CONTRIBUTIONS PAST YEAR</text>
+    <line x1="56" y1="284" x2="1024" y2="284" stroke="#e3e8ed" stroke-width="1"/><line x1="56" y1="302.5" x2="1024" y2="302.5" stroke="#e3e8ed" stroke-width="1"/><line x1="56" y1="321" x2="1024" y2="321" stroke="#e3e8ed" stroke-width="1"/><line x1="56" y1="339.5" x2="1024" y2="339.5" stroke="#e3e8ed" stroke-width="1"/><line x1="56" y1="358" x2="1024" y2="358" stroke="#e3e8ed" stroke-width="1"/>
+    <polyline class="draw d5" points="56.0,357.4 94.7,358.0 133.4,358.0 172.2,358.0 210.9,356.8 249.6,358.0 288.3,358.0 327.0,358.0 365.8,358.0 404.5,358.0 443.2,358.0 481.9,358.0 520.6,358.0 559.4,358.0 598.1,358.0 636.8,347.6 675.5,358.0 714.2,358.0 753.0,358.0 791.7,358.0 830.4,284.0 869.1,306.0 907.8,356.8 946.6,350.0 985.3,306.0 1024.0,336.6" stroke="#9d3a35" stroke-width="2" fill="none"/>
+    <circle class="pulse" cx="1024.0" cy="336.6" r="4" fill="#9d3a35"/>
+  </g>
+  <g class="fade d6"><text class="mono fade" x="56" y="396" font-size="10.5" letter-spacing="2.5" fill="#5a6878" text-anchor="start">LANGUAGES // PUBLIC REPOSITORIES</text><rect x="56.0" y="408" width="482.0" height="10" fill="#9d3a35" opacity="1"/><rect x="540.0" y="408" width="220.6" height="10" fill="#9d3a35" opacity="0.75"/><rect x="762.6" y="408" width="133.5" height="10" fill="#9d3a35" opacity="0.55"/><rect x="898.2" y="408" width="65.8" height="10" fill="#9d3a35" opacity="0.4"/><rect x="965.9" y="408" width="36.7" height="10" fill="#9d3a35" opacity="0.28"/><rect x="1004.6" y="408" width="7.7" height="10" fill="#9d3a35" opacity="0.18"/><text class="mono fade" x="56" y="440" font-size="10.5" letter-spacing="2" fill="#5a6878" text-anchor="start">GO 50 · HTML 23 · CSS 14 · PYTHON 7 · JAVASCRIPT 4 · ASTRO 1</text>
+    <text class="mono fade" x="1024" y="440" font-size="10" letter-spacing="2" fill="#8b97a5" text-anchor="end">SOURCE GITHUB // 2026-12-09</text></g>
+</svg>

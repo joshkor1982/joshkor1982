@@ -1,0 +1,54 @@
+<svg viewBox="0 0 1080 340" width="1080" height="340" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Operator profile">
+
+  <style>
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hudDraw 1.2s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes hudDraw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: hudRise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes hudRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade { opacity: 0; animation: hudFade .6s ease forwards; }
+    @keyframes hudFade { to { opacity: 1; } }
+    .blink { animation: hudBlink 1.6s steps(1) infinite; }
+    @keyframes hudBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+    .spin { animation: hudSpin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hudSpin { to { transform: rotate(360deg); } }
+    .pulse { animation: hudPulse 2.2s ease-in-out infinite; }
+    @keyframes hudPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .d1 { animation-delay: .15s } .d2 { animation-delay: .35s } .d3 { animation-delay: .55s }
+    .d4 { animation-delay: .75s } .d5 { animation-delay: .95s } .d6 { animation-delay: 1.15s }
+    .d7 { animation-delay: 1.35s } .d8 { animation-delay: 1.55s }
+    @media (prefers-reduced-motion: reduce) {
+      .draw, .rise, .fade, .blink, .spin, .pulse { animation: none; }
+      .draw { stroke-dashoffset: 0; }
+      .rise, .fade { opacity: 1; }
+      .pulse { opacity: .6; }
+    }
+  </style>
+
+  
+  <rect x="8" y="8" width="1064" height="324" fill="#f6f8fa"/>
+  <rect x="8" y="8" width="1064" height="324" fill="none" stroke="#d7dde3" stroke-width="1"/>
+  <path class="draw" d="M 26 8 L 8 8 L 8 26" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 1054 8 L 1072 8 L 1072 26" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 26 332 L 8 332 L 8 314" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 1054 332 L 1072 332 L 1072 314" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  
+  <text class="mono fade" x="40" y="54" font-size="44" fill="#e9edf1" font-weight="bold">01</text>
+  <text class="mono fade" x="112" y="46" font-size="13" letter-spacing="5" fill="#9d3a35" text-anchor="start">OPERATOR</text>
+  <text class="mono fade" x="1040" y="46" font-size="11" letter-spacing="2" fill="#8b97a5" text-anchor="end">~/01-operator</text>
+  <line class="draw" x1="40" y1="64" x2="1040" y2="64" stroke="#c9d1d9" stroke-width="1"/>
+  <text class="mono fade d2" x="56" y="112" font-size="11" letter-spacing="2" fill="#5a6878" text-anchor="start">OPERATOR</text><text class="mono rise d2" x="196" y="112" font-size="15" fill="#1a2129">Joshua Millett</text><text class="mono fade d3" x="56" y="146" font-size="11" letter-spacing="2" fill="#5a6878" text-anchor="start">ROLE</text><text class="mono rise d3" x="196" y="146" font-size="15" fill="#1a2129">Platform engineer</text><text class="mono fade d4" x="56" y="180" font-size="11" letter-spacing="2" fill="#5a6878" text-anchor="start">FOCUS</text><text class="mono rise d4" x="196" y="180" font-size="15" fill="#1a2129">Data infrastructure for disconnected,</text><text class="mono rise d5" x="196" y="214" font-size="15" fill="#1a2129">partner and edge networks</text><text class="mono fade d6" x="56" y="248" font-size="11" letter-spacing="2" fill="#5a6878" text-anchor="start">CREDENTIALS</text><text class="mono rise d6" x="196" y="248" font-size="15" fill="#1a2129">M.S. Cyber Security · CKA · CKAD</text><text class="mono fade d7" x="56" y="282" font-size="11" letter-spacing="2" fill="#5a6878" text-anchor="start">BACKGROUND</text><text class="mono rise d7" x="196" y="282" font-size="15" fill="#1a2129">United States Army</text><text class="mono fade d8" x="56" y="316" font-size="11" letter-spacing="2" fill="#5a6878" text-anchor="start">STATUS</text><text class="mono rise d8" x="196" y="316" font-size="15" fill="#9d3a35">Writing the Platform Field Manual</text>
+  
+  <g class="fade d3">
+    <circle cx="866" cy="196" r="104" stroke="#c9d1d9" stroke-width="1" fill="none"/><circle cx="866" cy="196" r="68.64" stroke="#c9d1d9" stroke-width="1" fill="none"/><circle cx="866" cy="196" r="34.32" stroke="#c9d1d9" stroke-width="1" fill="none"/>
+    <line x1="762" y1="196" x2="970" y2="196" stroke="#e3e8ed" stroke-width="1"/>
+    <line x1="866" y1="92" x2="866" y2="300" stroke="#e3e8ed" stroke-width="1"/>
+    <g class="spin">
+      <circle cx="866" cy="196" r="104" fill="none" stroke="none"/>
+      <path d="M 866 196 L 970 196 A 104 104 0 0 0 956.2531946864756 144.32446566425136 Z" fill="#9d3a35" opacity="0.14"/>
+      <line x1="866" y1="196" x2="970" y2="196" stroke="#9d3a35" stroke-width="1.5"/>
+    </g>
+    <circle class="pulse d2" cx="814.1591945815036" cy="171.826235428432" r="3.5" fill="#9d3a35"/><circle class="pulse d5" cx="938.0533135948652" cy="154.39999999999998" r="3.5" fill="#9d3a35"/><circle class="pulse d7" cx="873.2237641909443" cy="236.96800252530784" r="3.5" fill="#9d3a35"/>
+    <text class="mono fade" x="866" y="326" font-size="10" letter-spacing="3" fill="#5a6878" text-anchor="middle">COVERAGE // ALWAYS ON</text>
+  </g>
+</svg>

@@ -1,21 +1,22 @@
-![Joshua Millett: platform engineer, field manuals](banner.jpg)
+<div align="center">
 
-Platform engineer. I build and run data infrastructure for disconnected,
-partner and edge networks: where the internet is slow, hostile, or gone.
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/header-dark.svg"/><img src="assets/hud/header-light.svg" width="100%" alt="Joshua Millett, platform engineer: disconnected, partner and edge networks"/></picture>
 
-Author of the **[Platform Field Manual](https://platformfieldmanual.com)**:
-71 field manuals for platform engineers, readable online, as PDFs and as EPUBs.
+<a href="https://platformfieldmanual.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/chip-site-dark.svg"/><img src="assets/hud/chip-site-light.svg" alt="Site"/></picture></a>
+<a href="https://platformfieldmanual.com/manuals/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/chip-library-dark.svg"/><img src="assets/hud/chip-library-light.svg" alt="The Library"/></picture></a>
+<a href="https://platformfieldmanual.com/field-manuals/complete-field-manual.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/chip-pdf-dark.svg"/><img src="assets/hud/chip-pdf-light.svg" alt="The Complete Field Manual PDF"/></picture></a>
+<a href="https://github.com/joshkor1982/platformfieldmanual"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/chip-repo-dark.svg"/><img src="assets/hud/chip-repo-light.svg" alt="Site repository"/></picture></a>
 
-**`> currently_`**
+</div>
 
-- Writing the Platform Field Manual library: one terse, version-checked manual per tool
-- Shipping signed, reproducible open source into air-gapped networks: Cosign, Trivy, SBOMs, no reach-back
-- Running Kubernetes at the edge: clusters that keep working when the uplink is gone
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/operator-dark.svg"/><img src="assets/hud/operator-light.svg" width="100%" alt="Operator profile: platform engineer, M.S. Cyber Security, CKA, CKAD, United States Army"/></picture>
+<a href="https://platformfieldmanual.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/library-dark.svg"/><img src="assets/hud/library-light.svg" width="100%" alt="The Platform Field Manual library: 71 field manuals in 11 categories, readable online, as PDFs and as EPUBs"/></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/telemetry-dark.svg"/><img src="assets/hud/telemetry-light.svg" width="100%" alt="GitHub telemetry: commits, pull requests, reviews and issues over the past year"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/systems-dark.svg"/><img src="assets/hud/systems-light.svg" width="100%" alt="Systems: Kubernetes, Go, Rust, PostgreSQL, WireGuard, signed delivery into air gapped networks"/></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hud/footer-dark.svg"/><img src="assets/hud/footer-light.svg" width="100%" alt="Current operation: writing the Platform Field Manual"/></picture>
 
-**`> start_here_`**
+<div align="center">
 
-[platformfieldmanual.com](https://platformfieldmanual.com) ·
-[The Complete Field Manual (PDF)](https://platformfieldmanual.com/field-manuals/complete-field-manual.pdf) ·
-[The site's repository](https://github.com/joshkor1982/platformfieldmanual)
+<img src="assets/goat-team-badge.png" width="132" alt="Team GOAT"/>
 
-M.S. Cyber Security · CKA · CKAD
+</div>

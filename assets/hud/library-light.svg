@@ -1,0 +1,55 @@
+<svg viewBox="0 0 1080 300" width="1080" height="300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Platform Field Manual library: 71 manuals, 11 categories">
+
+  <style>
+    .mono { font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; }
+    .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hudDraw 1.2s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes hudDraw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: hudRise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes hudRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade { opacity: 0; animation: hudFade .6s ease forwards; }
+    @keyframes hudFade { to { opacity: 1; } }
+    .blink { animation: hudBlink 1.6s steps(1) infinite; }
+    @keyframes hudBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+    .spin { animation: hudSpin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hudSpin { to { transform: rotate(360deg); } }
+    .pulse { animation: hudPulse 2.2s ease-in-out infinite; }
+    @keyframes hudPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .d1 { animation-delay: .15s } .d2 { animation-delay: .35s } .d3 { animation-delay: .55s }
+    .d4 { animation-delay: .75s } .d5 { animation-delay: .95s } .d6 { animation-delay: 1.15s }
+    .d7 { animation-delay: 1.35s } .d8 { animation-delay: 1.55s }
+    @media (prefers-reduced-motion: reduce) {
+      .draw, .rise, .fade, .blink, .spin, .pulse { animation: none; }
+      .draw { stroke-dashoffset: 0; }
+      .rise, .fade { opacity: 1; }
+      .pulse { opacity: .6; }
+    }
+  </style>
+
+  
+  <rect x="8" y="8" width="1064" height="284" fill="#f6f8fa"/>
+  <rect x="8" y="8" width="1064" height="284" fill="none" stroke="#d7dde3" stroke-width="1"/>
+  <path class="draw" d="M 26 8 L 8 8 L 8 26" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 1054 8 L 1072 8 L 1072 26" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 26 292 L 8 292 L 8 274" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  <path class="draw" d="M 1054 292 L 1072 292 L 1072 274" stroke="#9d3a35" stroke-width="2" fill="none"/>
+  
+  <text class="mono fade" x="40" y="54" font-size="44" fill="#e9edf1" font-weight="bold">02</text>
+  <text class="mono fade" x="112" y="46" font-size="13" letter-spacing="5" fill="#9d3a35" text-anchor="start">THE LIBRARY</text>
+  <text class="mono fade" x="1040" y="46" font-size="11" letter-spacing="2" fill="#8b97a5" text-anchor="end">~/02-library</text>
+  <line class="draw" x1="40" y1="64" x2="1040" y2="64" stroke="#c9d1d9" stroke-width="1"/>
+  
+    <text class="mono rise d2" x="56" y="168" font-size="64" font-weight="bold" fill="#1a2129">71</text>
+    <text class="mono fade d2" x="58" y="194" font-size="11" letter-spacing="3" fill="#5a6878" text-anchor="start">FIELD MANUALS</text>
+  
+    <text class="mono rise d3" x="286" y="168" font-size="64" font-weight="bold" fill="#1a2129">11</text>
+    <text class="mono fade d3" x="288" y="194" font-size="11" letter-spacing="3" fill="#5a6878" text-anchor="start">CATEGORIES</text>
+  
+    <text class="mono rise d4" x="476" y="168" font-size="64" font-weight="bold" fill="#1a2129">3</text>
+    <text class="mono fade d4" x="478" y="194" font-size="11" letter-spacing="3" fill="#5a6878" text-anchor="start">FORMATS</text>
+  <g class="rise d5"><rect x="700" y="154" width="16" height="52" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="724" y="142" width="16" height="64" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="748" y="160" width="16" height="46" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="772" y="136" width="16" height="70" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="796" y="148" width="16" height="58" fill="#9d3a35" stroke="#d7dde3" stroke-width="1"/><rect x="820" y="156" width="16" height="50" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="844" y="140" width="16" height="66" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="868" y="162" width="16" height="44" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="892" y="146" width="16" height="60" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="916" y="152" width="16" height="54" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="940" y="138" width="16" height="68" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="964" y="158" width="16" height="48" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="988" y="144" width="16" height="62" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><rect x="1012" y="150" width="16" height="56" fill="#e9edf1" stroke="#d7dde3" stroke-width="1"/><line x1="696" y1="208" x2="1040" y2="208" stroke="#8b97a5" stroke-width="2"/>
+    <text class="mono fade" x="1040" y="232" font-size="10" letter-spacing="3" fill="#5a6878" text-anchor="end">ONE MANUAL PER TOOL</text></g>
+  <g class="fade d6">
+    <text class="mono fade" x="56" y="248" font-size="11" letter-spacing="3" fill="#5a6878" text-anchor="start">READ ONLINE · PDF · EPUB</text>
+    <text class="mono fade" x="56" y="272" font-size="11" letter-spacing="3" fill="#9d3a35" text-anchor="start">PLATFORMFIELDMANUAL.COM</text>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+{
+  "commits": 118,
+  "pullRequests": 135,
+  "reviews": 55,
+  "issues": 48,
+  "yearTotal": 361,
+  "weeks": [
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    17,
+    0,
+    0,
+    0,
+    0,
+    121,
+    85,
+    2,
+    13,
+    85,
+    35
+  ],
+  "languages": [
+    {
+      "name": "Go",
+      "pct": 50
+    },
+    {
+      "name": "HTML",
+      "pct": 23
+    },
+    {
+      "name": "CSS",
+      "pct": 14
+    },
+    {
+      "name": "Python",
+      "pct": 7
+    },
+    {
+      "name": "JavaScript",
+      "pct": 4
+    },
+    {
+      "name": "Astro",
+      "pct": 1
+    }
+  ],
+  "refreshed": "2026-12-09"
+}
