@@ -14,7 +14,7 @@ const opentype = require("opentype.js");
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const OUT = join(ROOT, "assets", "hud");
 // New filenames make visual revisions independent of GitHub's image cache.
-export const ASSET_VERSION = "v10";
+export const ASSET_VERSION = "v11";
 
 const loadFont = (file) => {
   const buf = readFileSync(join(ROOT, "assets", "fonts", file));

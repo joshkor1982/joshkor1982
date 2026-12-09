@@ -9,8 +9,8 @@ import { projectBadge } from "./project-logos.mjs";
 
 const W = 1080;
 const CONTENT_X = 48;
-const RIGHT_X = W - CONTENT_X;
 const ILLUSTRATION_X = 888;
+const catalog = JSON.parse(readFileSync(join(ROOT, "assets", "manuals.json"), "utf8"));
 
 // ---------------------------------------------------------------- profile
 writePanel("header", (p) => {
@@ -20,7 +20,7 @@ writePanel("header", (p) => {
   ${frame(p, 8, 8, W - 16, 368)}
   ${sectionTab(p, "", "Profile", W)}
   ${text("Joshua Millett", { x: CONTENT_X, y: 138, size: 60, ls: -1, family: "disp", fill: p.ink, cls: "rise d2" })}
-  ${text("Platform engineer", { x: CONTENT_X, y: 178, size: 27, family: "sansSemi", fill: p.ink, cls: "fade d3" })}
+  ${text("Platform Engineer", { x: CONTENT_X, y: 178, size: 27, family: "sansSemi", fill: p.ink, cls: "fade d3" })}
   ${text("I build data infrastructure for disconnected,", { x: CONTENT_X, y: 220, size: 21, fill: p.muted, cls: "fade d4" })}
   ${text("partner and edge networks.", { x: CONTENT_X, y: 250, size: 21, fill: p.muted, cls: "fade d4" })}
   <g class="fade d5">
@@ -30,7 +30,7 @@ writePanel("header", (p) => {
     ${text("United States Army", { x: 190, y: 340, size: 19, fill: p.ink })}
   </g>
 <image href="data:image/png;base64,${teamBadge}" x="756" y="104" width="264" height="204" preserveAspectRatio="xMidYMid meet" aria-label="Team GOAT"/>`;
-  return svgDoc(W, 384, "Joshua Millett, platform engineer for disconnected, partner and edge networks. M.S. Cyber Security, CKA, CKAD. United States Army background.", body);
+  return svgDoc(W, 384, "Joshua Millett, Platform Engineer for disconnected, partner and edge networks. M.S. Cyber Security, CKA, CKAD. United States Army background.", body);
 });
 
 // ---------------------------------------------------------------- goat project
@@ -116,8 +116,7 @@ writePanel("library-top", (p) => {
     const x = 752 + i * 20;
     shelf += `<rect x="${x}" y="${218 - h}" width="16" height="${h}" fill="${i === 4 ? p.success : p.ghost}" stroke="${p.edge}" stroke-width="1"/>`;
   });
-  shelf += `<line x1="748" y1="220" x2="1028" y2="220" stroke="${p.dim}" stroke-width="2"/>
-    ${micro(p, RIGHT_X, 244, "ONE MANUAL PER TOOL", { anchor: "end", size: 12, ls: 0.9 })}</g>`;
+  shelf += `<line x1="748" y1="220" x2="1028" y2="220" stroke="${p.dim}" stroke-width="2"/></g>`;
 
   const body = `
   ${panelDefs(p, "lt", shape)}
@@ -127,27 +126,27 @@ writePanel("library-top", (p) => {
   ${projectBadge("pfm", 48, 88, 96, "pfm-project", p)}
   ${text("Platform Field Manual", { x: 168, y: 112, size: 26, family: "sansSemi", fill: p.accent, cls: "fade d2" })}
   ${text("Practical guides for platform engineers at the edge.", { x: 168, y: 148, size: 20, fill: p.ink, cls: "fade d2" })}
-  ${stat(168, "71", "FIELD MANUALS", "d2")}
-  ${stat(360, "11", "CATEGORIES", "d3")}
+  ${stat(168, String(catalog.manuals), "FIELD MANUALS", "d2")}
+  ${stat(360, String(catalog.categories), "CATEGORIES", "d3")}
   ${stat(540, "3", "FORMATS", "d4")}
   ${shelf}`;
-  return svgDoc(W, H, "Projects: Platform Field Manual. 71 manuals in 11 categories, available online, as PDF and as EPUB.", body);
+  return svgDoc(W, H, `Projects: Platform Field Manual. ${catalog.manuals} manuals in ${catalog.categories} categories, available online, as PDF and as EPUB.`, body);
 });
 
 // ---------------------------------------------------------------- ARW project
 writePanel("arw", (p) => {
-  const H = 264;
+  const H = 310;
   const body = `
   ${frame(p, 8, 8, W - 16, H - 16)}
   ${sectionTab(p, "03", "ARW project", W)}
   ${projectBadge("arw", 48, 88, 96, "arw-project", p)}
   <g class="fade d2">
-    ${text("Retirement Workbench", { x: 168, y: 112, size: 26, family: "sansSemi", fill: p.accent })}
+    ${text("Army Retirement Workbench", { x: 168, y: 112, size: 26, family: "sansSemi", fill: p.accent })}
     ${text("Private retirement planning, on your own computer.", { x: 168, y: 150, size: 20, fill: p.ink })}
     ${micro(p, 168, 202, "GO \u00B7 LOCAL FIRST \u00B7 AI ADVISOR \u00B7 FREE AND OPEN SOURCE", { size: 12.5, ls: 0.7 })}
   </g>
-  ${button(p, ILLUSTRATION_X - 96, 184, 192, 44, "View on GitHub", { size: 15 })}`;
-  return svgDoc(W, H, "Projects: ARW, the Retirement Workbench. Private retirement planning on your own computer. View the project on GitHub.", body);
+  ${button(p, 168, 226, 192, 44, "View on GitHub", { size: 15 })}`;
+  return svgDoc(W, H, "Projects: ARW, the Army Retirement Workbench. Private retirement planning on your own computer. View the project on GitHub.", body);
 });
 
 for (const name of ["goat", "pfm", "arw"]) {

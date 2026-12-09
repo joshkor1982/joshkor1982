@@ -36,14 +36,16 @@ REFRESH
 npm run refresh:activity         # public repositories
 npm run refresh:activity:private # public and private repos readable by gh login
 npm run refresh:telemetry        # profile aggregate and calendar
+npm run refresh:manuals          # manual and category counts from PFM main
 npm run render                  # rebuild using saved snapshots, no API requests
 npm test
 
 The daily workflow refreshes public activity. Without a private activity token,
-it retains the last private snapshot and its original date, shown in the panel.
+it retains the last private snapshot and its original date in assets/activity.json.
 The private snapshot has its own one-year window in assets/activity.json. As it
 ages, the combined review/merge counters combine snapshots with different dates;
-the displayed private date makes that limitation explicit.
+the saved snapshot dates document that limitation. The panel omits the detailed
+private breakdown and shows six gauges in two rows of three.
 
 Optional Actions secrets for unattended private refresh:
 
@@ -70,6 +72,18 @@ https://docs.github.com/en/graphql/reference/users#contributionscollection
 https://docs.github.com/en/graphql/reference/pulls#pullrequest
 https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements
 
+MANUAL COUNTS
+
+The same daily workflow counts individual Markdown/MDX manuals in the public
+PFM repository on main, excluding index and complete editions. Category keys
+come from the category module at the same commit. It never executes that module.
+assets/manuals.json records the counts, source commit and collection date.
+A failed, truncated or unrecognized catalog keeps the previous snapshot and
+fails the refresh. New manuals and categories appear after the next daily run,
+or after running Refresh telemetry manually in GitHub Actions. The three formats
+remain Online, PDF and EPUB. A cached render reads saved counts without network
+access. README image descriptions avoid hardcoded counts.
+
 VISUAL ASSETS
 
 The SVGs use GitHub Primer colors and Mona Sans outlines. Project badges are
@@ -79,5 +93,6 @@ The original Team GOAT PNG is embedded unchanged in Profile; there is no radar
 or duplicate footer badge. Only the three consecutive projects are numbered.
 
 ASSET_VERSION in scripts/lib.mjs determines the SVG filenames. Visual revisions
-must change those filenames in README.md and the workflow's telemetry commit
-paths, rather than relying only on a query string to refresh GitHub's image cache.
+must change those filenames in README.md and the telemetry renderer test.
+The workflow stages the generated HUD directory. This avoids relying only on
+a query string to refresh GitHub's image cache.

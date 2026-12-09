@@ -1,4 +1,4 @@
-// Renders the telemetry panel from live GitHub data: five gauges for the past
+// Renders the telemetry panel from live GitHub data: six gauges for the past
 // year's activity, a 26 week contribution trace, and a language spectrum from
 // the owner's public repositories. Run by the scheduled workflow; runs locally
 // too if a GITHUB_TOKEN is set or the gh CLI is signed in.
@@ -107,44 +107,32 @@ function arc(cx, cy, r, startDeg, endDeg) {
 }
 
 writePanel("telemetry", (p) => {
+  // GitHub reports private activity as an aggregate across contribution types.
+  const privateCount = privateActivity(stats.privateContributions);
   const gaugesSpec = [
     ["PUBLIC COMMITS", stats.commits],
     ["PUBLIC PRS", stats.pullRequests],
+    ["PRIVATE ACTIVITY", privateCount.count, privateCount.label],
     ["REVIEW SUBMISSIONS", totals.reviewSubmissions],
     ["PRS REVIEWED", totals.reviewedPullRequests],
     ["PRS MERGED", totals.mergedPullRequests],
   ];
   const gMax = Math.max(...gaugesSpec.map(([, v]) => v)) * 1.1 || 1;
   let gauges = "";
-  gaugesSpec.forEach(([label, value], i) => {
-    const cx = 120 + i * 210, cy = 158, r = 56;
+  gaugesSpec.forEach(([label, value, display], i) => {
+    const cx = 212 + (i % 3) * 328, cy = 156 + Math.floor(i / 3) * 188, r = 58;
     const frac = Math.min((value ?? 0) / gMax, 1);
     gauges += `
     <g class="fade d${i + 2}">
       <path d="${arc(cx, cy, r, 225, 495)}" stroke="${p.ghost}" stroke-width="7" stroke-linecap="round" fill="none"/>
       <path class="draw d${i + 2}" d="${arc(cx, cy, r, 225, 225 + 270 * frac)}" stroke="${p.success}" stroke-width="7" stroke-linecap="round" fill="none"/>
-      ${text(value === null ? "Pending" : value.toLocaleString("en-US"), { x: cx, y: cy + 10, size: value === null ? 23 : 34, family: "disp", fill: p.ink, anchor: "middle" })}
-      ${micro(p, cx, cy + 92, label, { anchor: "middle", size: 12, ls: 0.5 })}
+      ${text(display ?? (value === null ? "Pending" : value.toLocaleString("en-US")), { x: cx, y: cy + 10, size: value === null ? 16 : 34, family: "disp", fill: p.ink, anchor: "middle" })}
+      ${micro(p, cx, cy + 90, label, { anchor: "middle", size: 13, ls: 0.5 })}
     </g>`;
   });
 
-  // Restricted contributions are an aggregate, not a private commit breakdown.
-  // The API calendar total already defines the annual total; never add them again.
-  const privateCount = privateActivity(stats.privateContributions);
-  const privateBand = `
-  <g class="fade d4">
-    <line x1="48" y1="274" x2="1032" y2="274" stroke="${p.line}"/>
-    ${micro(p, 48, 308, "PRIVATE ACTIVITY", { fill: p.accent, size: 13, ls: 0.8 })}
-    ${text(privateCount.label, { x: 48, y: 352, size: privateCount.count === null ? 23 : 36, family: "disp", fill: p.ink })}
-    ${text(activity.private ? `Private: ${activity.private.reviewSubmissions.toLocaleString("en-US")} review submissions · ${activity.private.mergedPullRequests.toLocaleString("en-US")} PRs merged` : "Private review and merge details have not been collected.", { x: 360, y: 310, size: 18, fill: p.ink })}
-    ${text(activity.private ? `Private snapshot: ${activity.private.refreshed}` : "A private activity total is not a review or merge breakdown.", { x: 360, y: 340, size: 15, fill: p.muted })}
-    ${text(activity.private ? "Review and merge counters include public and private projects." : "Review and merge counters cover public projects only.", { x: 360, y: 370, size: 15, fill: p.muted })}
-    ${micro(p, 48, 380, "ALL CONTRIBUTION TYPES", {size: 11, ls: 0.3})}
-    <line x1="48" y1="402" x2="1032" y2="402" stroke="${p.line}"/>
-  </g>`;
-
   // Contribution trace: last 26 weeks as an oscilloscope line.
-  const bx = 48, bw = W - 96, by = 452, bh = 74;
+  const bx = 48, bw = W - 96, by = 512, bh = 74;
   const wMax = Math.max(...weeks, 1);
   const pts = weeks.map((v, i) => {
     const x = bx + (i / (weeks.length - 1)) * bw;
@@ -165,7 +153,7 @@ writePanel("telemetry", (p) => {
   </g>`;
 
   // Language spectrum: one segmented bar, accent fading by rank.
-  const sy = 580;
+  const sy = 640;
   const opacities = [1, 0.75, 0.55, 0.4, 0.28, 0.18];
   let x = bx;
   let spectrum = `<g class="fade d6">${micro(p, bx, sy - 12, "LANGUAGES / PUBLIC REPOSITORIES", { size: 13, ls: 0.8 })}`;
@@ -179,12 +167,12 @@ writePanel("telemetry", (p) => {
     ${micro(p, bx + bw, sy + 58, `GITHUB / ${stats.refreshed}`, { anchor: "end", size: 11, ls: 0.3, fill: p.dim, family: "sans" })}</g>`;
 
   const body = `
-  ${frame(p, 8, 8, W - 16, 656)}
+  ${frame(p, 8, 8, W - 16, 716)}
   ${sectionTab(p, "", "Telemetry", W)}
   ${gauges}
-${privateBand}
+  <line x1="48" y1="466" x2="1032" y2="466" stroke="${p.line}"/>
   ${trace}
   ${spectrum}`;
-  return svgDoc(W, 672, "GitHub telemetry: public contributions, review submissions, PRs reviewed and merged, with private totals dated separately", body);
+  return svgDoc(W, 732, "GitHub telemetry: six activity counters in two rows of three. Review and merge counters include the saved private snapshot when available; dates are retained in assets/activity.json. Arcs compare counts on a shared scale, not percentages or targets.", body);
 });
 console.log("telemetry done:", JSON.stringify({ ...stats, weeks: undefined }));

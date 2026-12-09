@@ -6,9 +6,10 @@
   "scripts": {
     "render": "node scripts/render.mjs && node scripts/telemetry.mjs --cached",
     "refresh:telemetry": "node scripts/telemetry.mjs",
-    "test": "node --test scripts/telemetry-data.test.mjs scripts/github-activity.test.mjs",
+    "test": "node --test scripts/telemetry-data.test.mjs scripts/github-activity.test.mjs scripts/manual-catalog.test.mjs",
     "refresh:activity": "node scripts/refresh-activity.mjs",
-    "refresh:activity:private": "node scripts/refresh-activity.mjs --include-private"
+    "refresh:activity:private": "node scripts/refresh-activity.mjs --include-private",
+    "refresh:manuals": "node scripts/refresh-manuals.mjs"
   },
   "repository": {
     "type": "git",
