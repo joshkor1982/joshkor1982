@@ -24,8 +24,8 @@
     }
   </style>
 
-  <path d="M 8 0 L 1072 0 L 1072 28 L 24 28 L 8 12 Z" fill="#10151c"/>
-  <path d="M 8 0 L 1072 0 L 1072 28 L 24 28 L 8 12 Z" fill="none" stroke="#242d38" stroke-width="1"/>
-  <path class="fade d2" d="M 8 12 L 24 28" stroke="#b8453f" stroke-width="2"/>
+  <path d="M 8 0 L 1072 0 L 1072 28 L 8 28 Z" fill="#10151c"/>
+  <path d="M 8 0 L 1072 0 L 1072 28 L 8 28 Z" fill="none" stroke="#242d38" stroke-width="1"/>
+  <path class="draw" d="M 30 28 L 8 28 L 8 6" stroke="#e05549" stroke-width="2" fill="none"/>
   <path class="draw" d="M 1050 28 L 1072 28 L 1072 6" stroke="#e05549" stroke-width="2" fill="none"/>
 </svg>

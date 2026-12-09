@@ -12,7 +12,7 @@ writePanel("header", (p) => {
   const body = `
   ${frame(p, 8, 8, W - 16, 284, { arm: 22 })}
   <g class="fade d1">
-    ${micro(p, 40, 44, "JOSHKOR1982 // OPERATOR PROFILE", { size: 11, ls: 3 })}
+    ${micro(p, 40, 44, "JOSHKOR1982 // PROFILE", { size: 11, ls: 3 })}
     <circle class="blink" cx="${W - 150}" cy="40" r="4" fill="${p.accent}"/>
     ${micro(p, W - 40, 44, "SYS ONLINE", { anchor: "end", fill: p.accent, size: 11, ls: 3 })}
   </g>
@@ -36,9 +36,9 @@ writePanel("header", (p) => {
 });
 
 // ---------------------------------------------------------------- operator
-writePanel("operator", (p) => {
+writePanel("about", (p) => {
   const rows = [
-    ["OPERATOR", "Joshua Millett", p.ink],
+    ["NAME", "Joshua Millett", p.ink],
     ["ROLE", "Platform engineer", p.ink],
     ["FOCUS", "Data infrastructure for disconnected,", p.ink],
     ["", "partner and edge networks", p.ink],
@@ -76,10 +76,10 @@ writePanel("operator", (p) => {
 
   const body = `
   ${frame(p, 8, 8, W - 16, 336)}
-  ${sectionTab(p, "01", "OPERATOR", "~/01-operator", W)}
+  ${sectionTab(p, "01", "ABOUT", "~/01-about", W)}
   ${left}
   ${radar}`;
-  return svgDoc(W, 352, "Operator profile", body);
+  return svgDoc(W, 352, "About Joshua Millett", body);
 });
 
 // ---------------------------------------------------------------- goat project
@@ -87,28 +87,33 @@ writePanel("operator", (p) => {
 // README places inside it, and a closing bracket strip.
 writePanel("goat-top", (p) => {
   const H = 168;
-  const NODES = [[724, 96], [796, 140], [852, 84], [922, 116], [996, 86], [976, 142], [756, 146], [886, 146]];
-  const EDGES = [[0, 1], [0, 2], [1, 2], [2, 3], [3, 4], [3, 5], [1, 6], [5, 7], [6, 7], [3, 7], [4, 5]];
+  const mx = 886, my = 106, R = 42;
+  const ring = [...Array(6)].map((_, i) => {
+    const a = (Math.PI / 3) * i - Math.PI / 6;
+    return [mx + R * Math.cos(a), my + R * Math.sin(a)];
+  });
+  const NODES = [[mx, my], ...ring];
+  const EDGES = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 1]];
   let mesh = `<g class="fade d3">`;
   EDGES.forEach(([a, bI], i) => {
     const [x1, y1] = NODES[a], [x2, y2] = NODES[bI];
-    const hot = i % 3 === 0;
-    mesh += `<line ${hot ? `class="pulse d${(i % 4) + 2}" ` : ""}x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${hot ? p.accentDim : p.line}" stroke-width="1"/>`;
+    const hot = i < 6 && i % 2 === 0;
+    mesh += `<line ${hot ? `class="pulse d${(i % 4) + 2}" ` : ""}x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${hot ? p.accentDim : p.line}" stroke-width="1"/>`;
   });
   NODES.forEach(([x, y], i) => {
-    const hot = i === 3;
-    mesh += `<circle cx="${x}" cy="${y}" r="6.5" stroke="${p.line}" stroke-width="1" fill="${p.panel}"/>`;
-    mesh += `<circle ${hot ? `class="blink" ` : ""}cx="${x}" cy="${y}" r="3" fill="${hot ? p.accent : p.dim}"/>`;
+    const hot = i === 4;
+    mesh += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" stroke="${p.line}" stroke-width="1" fill="${p.panel}"/>`;
+    mesh += `<circle ${hot ? `class="blink" ` : ""}cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${hot ? p.accent : p.dim}"/>`;
   });
-  mesh += `${micro(p, 1040, 161, "MESH // SELF HEALING", { anchor: "end", size: 9.5, ls: 2.5 })}</g>`;
-  const shape = `M 8 8 L ${W - 24} 8 L ${W - 8} 24 L ${W - 8} ${H} L 8 ${H} Z`;
+  mesh += `</g>`;
+  const shape = `M 8 8 L ${W - 8} 8 L ${W - 8} ${H} L 8 ${H} Z`;
   const body = `
   ${panelDefs(p, "gt", shape)}
   <path d="${shape}" fill="url(#gtg)"/>
   <rect x="8" y="8" width="${W - 16}" height="${H - 8}" fill="url(#gtd)" clip-path="url(#gtc)" opacity="0.55"/>
   <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>
-  <path class="fade d2" d="M ${W - 24} 8 L ${W - 8} 24" stroke="${p.accentDim}" stroke-width="2"/>
   ${bracket(p, 8, 8, 1, 1, 22)}
+  ${bracket(p, W - 8, 8, -1, 1, 22)}
   ${sectionTab(p, "02", "GOAT PROJECT", "~/02-goat", W)}
   <g class="fade d2">
     ${text("A self hosted data fabric: mesh, pub/sub and zero", { x: 56, y: 104, size: 15, fill: p.ink })}
@@ -120,11 +125,11 @@ writePanel("goat-top", (p) => {
 });
 
 writePanel("goat-bottom", (p) => {
-  const shape = `M 8 0 L ${W - 8} 0 L ${W - 8} 28 L 24 28 L 8 12 Z`;
+  const shape = `M 8 0 L ${W - 8} 0 L ${W - 8} 28 L 8 28 Z`;
   const body = `
   <path d="${shape}" fill="${p.panel}"/>
   <path d="${shape}" fill="none" stroke="${p.edge}" stroke-width="1"/>
-  <path class="fade d2" d="M 8 12 L 24 28" stroke="${p.accentDim}" stroke-width="2"/>
+  ${bracket(p, 8, 28, 1, -1, 22)}
   ${bracket(p, W - 8, 28, -1, -1, 22)}`;
   return svgDoc(W, 36, "", body);
 });
@@ -145,13 +150,10 @@ for (const [name, label] of SLOTS) {
     const cw = Math.round(aw + lw + 32);
     const cx = 90, x0 = cx - (aw + lw) / 2;
     const bx = cx - cw / 2;
-    const tab = `M ${bx} 12 L ${bx + cw - 8} 12 L ${bx + cw} 20 L ${bx + cw} 44 L ${bx + 8} 44 L ${bx} 36 Z`;
     const body = `
     <rect width="180" height="56" fill="${p.panel}"/>
-    <path d="${tab}" fill="${p.ghost}"/>
-    <path d="${tab}" fill="none" stroke="${p.edge}" stroke-width="1"/>
-    <path d="M ${bx + cw - 8} 12 L ${bx + cw} 20" stroke="${p.accentDim}" stroke-width="2"/>
-    <path d="M ${bx} 36 L ${bx + 8} 44" stroke="${p.accentDim}" stroke-width="2"/>
+    <rect x="${bx}" y="12" width="${cw}" height="32" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
+    ${bracket(p, bx, 12, 1, 1, 8)}${bracket(p, bx + cw, 12, -1, 1, 8)}${bracket(p, bx, 44, 1, -1, 8)}${bracket(p, bx + cw, 44, -1, -1, 8)}
     <g class="fade">
       ${text("> ", { x: x0, y: 32, size, ls, fill: p.accent })}
       ${text(label, { x: x0 + aw, y: 32, size, ls, fill: p.ink })}
@@ -281,7 +283,7 @@ for (const [name, label] of chips) {
     const w = Math.round(aw + lw + 44);
     const x0 = (w - aw - lw) / 2;
     const body = `
-    ${frame(p, 2, 2, w - 4, 36, { arm: 9, cut: 10 })}
+    ${frame(p, 2, 2, w - 4, 36, { arm: 9 })}
     <g class="fade">
       ${text("> ", { x: x0, y: 24, size, ls, fill: p.accent })}
       ${text(label, { x: x0 + aw, y: 24, size, ls, fill: p.ink })}
