@@ -135,7 +135,7 @@ writePanel("library-top", (p) => {
 
 // ---------------------------------------------------------------- ARW project
 writePanel("arw", (p) => {
-  const H = 310;
+  const H = 264;
   const body = `
   ${frame(p, 8, 8, W - 16, H - 16)}
   ${sectionTab(p, "03", "ARW project", W)}
@@ -145,7 +145,7 @@ writePanel("arw", (p) => {
     ${text("Private retirement planning, on your own computer.", { x: 168, y: 150, size: 20, fill: p.ink })}
     ${micro(p, 168, 202, "GO \u00B7 LOCAL FIRST \u00B7 AI ADVISOR \u00B7 FREE AND OPEN SOURCE", { size: 12.5, ls: 0.7 })}
   </g>
-  ${button(p, 168, 226, 192, 44, "View on GitHub", { size: 15 })}`;
+  ${button(p, ILLUSTRATION_X - 96, 126, 192, 44, "View on GitHub", { size: 15 })}`;
   return svgDoc(W, H, "Projects: ARW, the Army Retirement Workbench. Private retirement planning on your own computer. View the project on GitHub.", body);
 });
 
