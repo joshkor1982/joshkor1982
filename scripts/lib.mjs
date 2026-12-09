@@ -1,7 +1,7 @@
 // Shared drawing helpers for the profile HUD panels.
 // GitHub's image proxy strips font loading from SVGs, so every text run is
-// converted to vector outlines at render time. IBM Plex Sans provides readable
-// prose and headings; IBM Plex Mono is reserved for technical annotations.
+// converted to vector outlines at render time. GitHub's Mona Sans provides
+// the profile's prose, headings and controls.
 // Font files and their OFL licenses are stored locally.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -13,6 +13,8 @@ const opentype = require("opentype.js");
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const OUT = join(ROOT, "assets", "hud");
+// New filenames make visual revisions independent of GitHub's image cache.
+export const ASSET_VERSION = "v10";
 
 const loadFont = (file) => {
   const buf = readFileSync(join(ROOT, "assets", "fonts", file));
@@ -20,9 +22,9 @@ const loadFont = (file) => {
 };
 const FONTS = {
   mono: loadFont("IBMPlexMono-400.shape.ttf"),
-  sans: loadFont("IBMPlexSans-Regular.ttf"),
-  sansSemi: loadFont("IBMPlexSans-Medium.ttf"),
-  disp: loadFont("IBMPlexSans-SemiBold.ttf"),
+  sans: loadFont("MonaSans-Regular.otf"),
+  sansSemi: loadFont("MonaSans-Medium.otf"),
+  disp: loadFont("MonaSans-SemiBold.otf"),
   brand: loadFont("Saira-700.shape.ttf"), // Preserve the existing JM avatar artwork.
 };
 
@@ -72,9 +74,9 @@ export function button(p, x, y, w, h, label, { size = 16 } = {}) {
   const midY = y + h / 2;
   const baseline = midY - (box.y1 + box.y2) / 2;
   return `<g class="fade">
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${p.ghost}" stroke="${p.edge}" stroke-width="1"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${p.control}" stroke="${p.edge}" stroke-width="1"/>
     <path d="M ${left} ${midY - 4} L ${left + caretWidth} ${midY} L ${left} ${midY + 4}" stroke="${p.accent}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    ${text(label, { x: left + caretWidth + gap - box.x1, y: baseline, size, family: "sansSemi", fill: p.ink })}
+    ${text(label, { x: left + caretWidth + gap - box.x1, y: baseline, size, family: "sansSemi", fill: p.accent })}
   </g>`;
 }
 
@@ -83,32 +85,21 @@ export function marker(x, y, fill, cls = "") {
   return `<path ${cls ? `class="${cls}" ` : ""}d="M ${x} ${y - 8} l 7 4 l -7 4 z" fill="${fill}"/>`;
 }
 
+// GitHub Primer colors: neutral surfaces, blue links and green activity.
 export const PALETTES = {
   dark: {
-    ink: "#e8edf2",
-    muted: "#8e99a7",
-    dim: "#8e99a7",
-    line: "#39434f",
-    panel: "#161b22",
-    panelHi: "#1a202a",
-    edge: "#2b333d",
-    ghost: "#232b36",
-    accent: "#e05549",
-    accentDim: "#b8453f",
-    grid: "#1c242e",
+    ink: "#f0f6fc", number: "#656c76", muted: "#9198a1", dim: "#9198a1",
+    line: "#3d444d", edge: "#3d444d",
+    panel: "#0d1117", panelHi: "#0d1117", ghost: "#212830", grid: "#212830",
+    control: "#212830", badge: "#151b23",
+    accent: "#58a6ff", accentDim: "#1f6feb", success: "#3fb950",
   },
   light: {
-    ink: "#1a2129",
-    muted: "#5a6878",
-    dim: "#5a6878",
-    line: "#c9d1d9",
-    panel: "#f6f8fa",
-    panelHi: "#fbfcfe",
-    edge: "#d7dde3",
-    ghost: "#e9edf1",
-    accent: "#9d3a35",
-    accentDim: "#b8453f",
-    grid: "#e3e8ed",
+    ink: "#1f2328", number: "#818b98", muted: "#59636e", dim: "#59636e",
+    line: "#d1d9e0", edge: "#d1d9e0",
+    panel: "#ffffff", panelHi: "#ffffff", ghost: "#eff2f5", grid: "#eff2f5",
+    control: "#f6f8fa", badge: "#f6f8fa",
+    accent: "#0969da", accentDim: "#54aeff", success: "#1a7f37",
   },
 };
 
@@ -171,7 +162,7 @@ export function frame(p, x, y, w, h, { fill = true } = {}) {
     </pattern>
   </defs>
   ${fill ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#${uid}g)"/>
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#${uid}d)" opacity="0.5"/>` : ""}
+` : ""}
   <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="${p.edge}" stroke-width="1"/>`;
 }
 
@@ -192,11 +183,10 @@ export function ticks(p, x, y, w, n = 60) {
 }
 
 // Section tab: ghost numeral and project title.
-export function sectionTab(p, num, label, path, width) {
+export function sectionTab(p, num, label, width) {
   return `
-  ${text(num, { x: 48, y: 54, size: 42, fill: p.ghost, family: "disp", cls: "fade" })}
-  ${micro(p, 112, 46, label, { fill: p.accent, size: 18, ls: 0.6 })}
-  ${path ? micro(p, width - 48, 46, path, { anchor: "end", fill: p.dim, size: 11, ls: 0.3, family: "mono" }) : ""}
+  ${num ? text(num, { x: 48, y: 54, size: 42, fill: p.number, family: "disp", cls: "fade" }) : ""}
+  ${micro(p, num ? 112 : 48, 46, label, { fill: p.accent, size: 18, ls: 0.6 })}
   <line class="draw" x1="48" y1="64" x2="${width - 48}" y2="64" stroke="${p.line}" stroke-width="1"/>`;
 }
 
@@ -211,7 +201,7 @@ ${body}
 export function writePanel(name, build) {
   mkdirSync(OUT, { recursive: true });
   for (const theme of ["dark", "light"]) {
-    const file = join(OUT, `${name}-${theme}.svg`);
+    const file = join(OUT, `${name}-${ASSET_VERSION}-${theme}.svg`);
     writeFileSync(file, build(PALETTES[theme], theme).replace(/[ \t]+$/gm, ""));
     console.log("wrote", file);
   }

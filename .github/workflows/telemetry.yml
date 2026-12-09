@@ -40,6 +40,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/hud/telemetry-dark.svg assets/hud/telemetry-light.svg assets/stats.json assets/activity.json
+          git add assets/hud/telemetry-v10-dark.svg assets/hud/telemetry-v10-light.svg assets/stats.json assets/activity.json
           git diff --quiet --cached || git commit -m "chore: refresh telemetry"
           git push

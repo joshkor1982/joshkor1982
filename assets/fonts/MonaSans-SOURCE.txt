@@ -1,0 +1,14 @@
+Mona Sans Regular, Medium and SemiBold are unmodified upstream OTF files.
+Source: https://github.com/github/mona-sans/tree/main/fonts/static/otf
+License: OFL-MonaSans.txt (SIL Open Font License 1.1)
+Upstream blob SHA-1:
+Regular  9db9500d5d0d50a637838d8e2f3b8a00ec9682a9
+Medium   7d0a790bf1d8b19bcc167ca5a025892207857445
+SemiBold b88a2c786e7f6c0f4eb91dc5f5f07f728fc141d1
+
+GitHub Primer typography:
+https://primer.style/product/primitives/typography/
+GitHub Primer colors:
+https://primer.style/product/primitives/color/
+
+All rendered profile text remains SVG paths, so GitHub does not need to load fonts.

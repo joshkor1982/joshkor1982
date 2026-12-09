@@ -1,7 +1,7 @@
 PROFILE TELEMETRY
 
-The profile has five sections: 00 Profile, 01 Telemetry, 02 GOAT Project,
-03 Platform Field Manual, and 04 ARW Project. The project logo badges retain
+The profile shows Profile, three consecutive projects (01 GOAT, 02 Platform
+Field Manual, 03 ARW), then Telemetry. Profile and Telemetry are unnumbered. The project logo badges retain
 original artwork; no names, URLs, source or review text from private projects
 are written to the public telemetry snapshots.
 
@@ -23,7 +23,9 @@ falls in the period. An authored PR merged by someone else does not count.
 
 Review and merge collection covers current accessible owner, collaborator and
 organization-member repositories. Both affiliation filters must be set;
-GitHub's defaults otherwise omit organization repositories. Repositories no
+GitHub's defaults otherwise omit organization repositories. The configured
+public organizations in .github/activity-sources.json are also queried directly,
+because the scheduled job does not share the owner's organization memberships. Repositories no
 longer accessible cannot be counted. Every repository, PR and review page is
 followed. PR pagination stops once updatedAt predates the collection period.
 These three counters include public and privately collected totals. They are
@@ -67,3 +69,15 @@ Sources:
 https://docs.github.com/en/graphql/reference/users#contributionscollection
 https://docs.github.com/en/graphql/reference/pulls#pullrequest
 https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements
+
+VISUAL ASSETS
+
+The SVGs use GitHub Primer colors and Mona Sans outlines. Project badges are
+96px squares with a 12px inset on every side of their centered 72px content
+viewport. Original logo proportions are preserved within that viewport.
+The original Team GOAT PNG is embedded unchanged in Profile; there is no radar
+or duplicate footer badge. Only the three consecutive projects are numbered.
+
+ASSET_VERSION in scripts/lib.mjs determines the SVG filenames. Visual revisions
+must change those filenames in README.md and the workflow's telemetry commit
+paths, rather than relying only on a query string to refresh GitHub's image cache.

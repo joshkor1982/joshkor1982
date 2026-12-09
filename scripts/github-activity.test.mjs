@@ -77,3 +77,32 @@ test("private refresh requires the owner's account and uses a bounded annual win
   assert.deepEqual(activityWindow(new Date("2026-12-09T12:00:00Z")), { from: "2025-12-09T12:00:00.000Z", to: "2026-12-09T12:00:00.000Z" });
   assert.deepEqual(activityTotals({}), { reviewSubmissions: null, reviewedPullRequests: null, mergedPullRequests: null });
 });
+
+test("CI discovers public organization activity without the owner's memberships", async () => {
+  const graphql = async (query, variables) => {
+    if (query.includes("ownerAffiliations")) return {
+      viewer: { login: "workflow-viewer" },
+      user: { repositories: page([{ id: "personal", isPrivate: false }]) },
+    };
+    if (query.includes("organization(login:")) {
+      assert.equal(variables.organization, "example-org");
+      assert.match(query, /privacy:PUBLIC/);
+      return { organization: { repositories: variables.after
+        ? page([{ id: "org-project", isPrivate: false }, { id: "private-excluded", isPrivate: true }])
+        : page([{ id: "org-project", isPrivate: false }], "more-org-repos") } };
+    }
+    assert.equal(variables.id0, "personal");
+    assert.equal(variables.id1, "org-project");
+    assert.equal(variables.id2, undefined, "organization discovery must deduplicate repos and exclude private data");
+    return {
+      r0: { pullRequests: page([]) },
+      r1: { pullRequests: page([pr("org-pr", "example-user", page([review("first"), review("second", "COMMENTED")]))]) },
+    };
+  };
+  const result = await collectActivity(graphql, { ...options, includePrivate: false, publicOrganizations: ["example-org"] });
+  assert.equal(result.public.repositories, 2);
+  assert.equal(result.public.reviewSubmissions, 2);
+  assert.equal(result.public.reviewedPullRequests, 1);
+  assert.equal(result.public.mergedPullRequests, 1);
+  assert.doesNotMatch(JSON.stringify(result), /org-project|org-pr|example-org/);
+});

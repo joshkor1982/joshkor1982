@@ -1,0 +1,34 @@
+<svg viewBox="0 0 216 84" width="216" height="84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Source">
+
+  <style>
+    .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hudDraw 1.2s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes hudDraw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: hudRise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes hudRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade { opacity: 0; animation: hudFade .6s ease forwards; }
+    @keyframes hudFade { to { opacity: 1; } }
+    .blink { animation: hudBlink 1.6s steps(1) infinite; }
+    @keyframes hudBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+    .spin { animation: hudSpin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hudSpin { to { transform: rotate(360deg); } }
+    .pulse { animation: hudPulse 2.2s ease-in-out infinite; }
+    @keyframes hudPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .d1 { animation-delay: .15s } .d2 { animation-delay: .35s } .d3 { animation-delay: .55s }
+    .d4 { animation-delay: .75s } .d5 { animation-delay: .95s } .d6 { animation-delay: 1.15s }
+    .d7 { animation-delay: 1.35s } .d8 { animation-delay: 1.55s }
+    @media (prefers-reduced-motion: reduce) {
+      .draw, .rise, .fade, .blink, .spin, .pulse { animation: none; }
+      .draw { stroke-dashoffset: 0; }
+      .rise, .fade { opacity: 1; }
+      .pulse { opacity: .6; }
+    }
+  </style>
+
+      <rect x="0" y="0" width="208" height="76" fill="#0d1117"/>
+      <path d="M 0 75.5 L 204.5 75.5 Q 207.5 75.5 207.5 72.5 L 207.5 0" fill="none" stroke="#3d444d" stroke-width="1"/>
+      <g class="fade">
+    <rect x="12" y="16" width="156" height="44" rx="6" fill="#212830" stroke="#3d444d" stroke-width="1"/>
+    <path d="M 57.399159659288514 34 L 62.399159659288514 38 L 57.399159659288514 42" stroke="#58a6ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M75.99 43.97C78.82 43.97 80.44 42.64 80.44 40.56C80.44 38.1 78.84 37.42 76.58 37.02C74.33 36.62 73.61 36.29 73.61 35.15C73.61 34.1 74.46 33.47 75.85 33.47C77.19 33.47 78.09 34.05 78.23 35.33L80.1 35.33C79.98 33.3 78.47 32.03 75.93 32.03C73.34 32.03 71.7 33.34 71.7 35.39C71.7 37.38 73.02 38.21 75.61 38.67C77.77 39.06 78.54 39.47 78.54 40.7C78.54 41.87 77.59 42.51 76.06 42.51C74.23 42.51 73.4 41.66 73.3 40.27L71.4 40.27C71.5 42.5 73 43.97 75.99 43.97M85.64 43.97C88.15 43.97 89.7 42.19 89.7 39.58C89.7 36.88 88.07 35.2 85.64 35.2C83.1 35.2 81.54 36.98 81.54 39.6C81.54 42.29 83.19 43.97 85.64 43.97M85.62 42.5C84.22 42.5 83.34 41.47 83.34 39.6C83.34 37.7 84.23 36.66 85.64 36.66C87.03 36.66 87.91 37.7 87.91 39.58C87.91 41.47 87.02 42.5 85.62 42.5M94.09 43.97C95.37 43.97 96.38 43.26 96.79 42.1L96.87 42.1L96.95 43.82L98.62 43.82L98.62 35.34L96.87 35.34L96.87 39.95C96.87 41.47 96.01 42.51 94.74 42.51C93.46 42.51 92.94 41.66 92.94 40.16L92.94 35.34L91.18 35.34L91.18 40.61C91.18 42.82 92.23 43.97 94.09 43.97M100.52 43.82L102.28 43.82L102.28 39.07C102.36 37.7 103.13 36.93 104.62 36.93C104.76 36.93 104.89 36.93 105 36.94L105 35.25L104.63 35.25C103.53 35.25 102.62 35.81 102.25 36.86L102.18 36.86L102.1 35.34L100.52 35.34M109.86 43.97C111.99 43.97 113.48 42.75 113.7 40.83L111.94 40.83C111.75 41.86 111 42.5 109.86 42.5C108.49 42.5 107.59 41.47 107.59 39.6C107.59 37.84 108.39 36.67 109.88 36.67C110.9 36.67 111.67 37.23 111.91 38.26L113.69 38.26C113.46 36.38 112.01 35.2 109.93 35.2C107.42 35.2 105.8 36.96 105.8 39.58C105.8 42.22 107.4 43.97 109.86 43.97M118.73 43.97C120.73 43.97 122.2 42.94 122.5 41.26L120.78 41.26C120.52 42.1 119.82 42.61 118.73 42.61C117.32 42.61 116.42 41.66 116.42 39.94L122.58 39.94C122.78 37.14 121.4 35.2 118.66 35.2C116.22 35.2 114.66 36.93 114.66 39.63C114.66 42.26 116.17 43.97 118.73 43.97M116.42 38.78C116.54 37.39 117.4 36.56 118.65 36.56C119.91 36.56 120.76 37.31 120.82 38.78" fill="#58a6ff"/>
+  </g>
+</svg>

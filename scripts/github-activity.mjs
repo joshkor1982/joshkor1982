@@ -7,7 +7,7 @@ export const activityWindow = (now = new Date()) => {
   return { from: start.toISOString(), to: end.toISOString() };
 };
 
-export async function collectActivity(graphql, { login, from, to, includePrivate = false }) {
+export async function collectActivity(graphql, { login, from, to, includePrivate = false, publicOrganizations = [] }) {
   const lower = Date.parse(from), upper = Date.parse(to);
   if (!Number.isFinite(lower) || !Number.isFinite(upper) || lower >= upper) throw new Error("Invalid activity period");
   const inPeriod = date => date && Date.parse(date) >= lower && Date.parse(date) <= upper;
@@ -28,6 +28,26 @@ export async function collectActivity(graphql, { login, from, to, includePrivate
     after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
     if (page.pageInfo.hasNextPage && !after) throw new Error("Missing repository cursor");
   } while (after);
+
+  // A workflow token does not share the owner's organization memberships.
+  // Enumerate the configured public organizations explicitly so CI cannot
+  // replace organization activity with counts from personal repositories only.
+  for (const organization of publicOrganizations) {
+    let cursor = null;
+    do {
+      const data = await graphql(`query($organization:String!,$after:String) {
+        organization(login:$organization) { repositories(first:100,after:$after,privacy:PUBLIC) {
+          nodes { id isPrivate } pageInfo { hasNextPage endCursor }
+        } }
+      }`, { organization, after: cursor });
+      const page = data.organization?.repositories;
+      if (!page) throw new Error("A configured public organization is inaccessible; previous totals retained");
+      repositories.push(...page.nodes.filter(repo => !repo.isPrivate));
+      const next = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
+      if (page.pageInfo.hasNextPage && (!next || next === cursor)) throw new Error("Invalid organization cursor");
+      cursor = next;
+    } while (cursor);
+  }
 
   const buckets = Object.fromEntries(["public", "private"].map(key => [key, {
     reviewIDs: new Set(), reviewedIDs: new Set(), mergedIDs: new Set(), repositories: 0,

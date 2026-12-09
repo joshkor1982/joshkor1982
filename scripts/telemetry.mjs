@@ -122,7 +122,7 @@ writePanel("telemetry", (p) => {
     gauges += `
     <g class="fade d${i + 2}">
       <path d="${arc(cx, cy, r, 225, 495)}" stroke="${p.ghost}" stroke-width="7" stroke-linecap="round" fill="none"/>
-      <path class="draw d${i + 2}" d="${arc(cx, cy, r, 225, 225 + 270 * frac)}" stroke="${p.accent}" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path class="draw d${i + 2}" d="${arc(cx, cy, r, 225, 225 + 270 * frac)}" stroke="${p.success}" stroke-width="7" stroke-linecap="round" fill="none"/>
       ${text(value === null ? "Pending" : value.toLocaleString("en-US"), { x: cx, y: cy + 10, size: value === null ? 23 : 34, family: "disp", fill: p.ink, anchor: "middle" })}
       ${micro(p, cx, cy + 92, label, { anchor: "middle", size: 12, ls: 0.5 })}
     </g>`;
@@ -160,8 +160,8 @@ writePanel("telemetry", (p) => {
     ${micro(p, bx, by - 14, "ACTIVITY / LAST 26 WEEKS", { size: 13, ls: 0.8 })}
     ${micro(p, bx + bw, by - 14, `${stats.yearTotal} CONTRIBUTIONS PAST YEAR`, { anchor: "end", fill: p.accent, size: 13, ls: 0.8 })}
     ${grid}
-    <polyline class="draw d5" points="${pts.join(" ")}" stroke="${p.accent}" stroke-width="2" fill="none"/>
-    <circle class="pulse" cx="${lastX}" cy="${lastY}" r="4" fill="${p.accent}"/>
+    <polyline class="draw d5" points="${pts.join(" ")}" stroke="${p.success}" stroke-width="2" fill="none"/>
+    <circle class="pulse" cx="${lastX}" cy="${lastY}" r="4" fill="${p.success}"/>
   </g>`;
 
   // Language spectrum: one segmented bar, accent fading by rank.
@@ -176,11 +176,11 @@ writePanel("telemetry", (p) => {
   });
   const legend = stats.languages.map((l) => `${l.name} ${l.pct}%`).join(" · ");
   spectrum += `${micro(p, bx, sy + 32, legend, { size: 14, ls: 0.2 })}
-    ${micro(p, bx + bw, sy + 58, `GITHUB / ${stats.refreshed}`, { anchor: "end", size: 11, ls: 0.3, fill: p.dim, family: "mono" })}</g>`;
+    ${micro(p, bx + bw, sy + 58, `GITHUB / ${stats.refreshed}`, { anchor: "end", size: 11, ls: 0.3, fill: p.dim, family: "sans" })}</g>`;
 
   const body = `
   ${frame(p, 8, 8, W - 16, 656)}
-  ${sectionTab(p, "01", "TELEMETRY", "", W)}
+  ${sectionTab(p, "", "Telemetry", W)}
   ${gauges}
 ${privateBand}
   ${trace}

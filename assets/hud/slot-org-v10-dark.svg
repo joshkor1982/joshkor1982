@@ -1,0 +1,34 @@
+<svg viewBox="0 0 180 84" width="180" height="84" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="All repos">
+
+  <style>
+    .draw { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: hudDraw 1.2s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes hudDraw { to { stroke-dashoffset: 0; } }
+    .rise { opacity: 0; animation: hudRise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes hudRise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade { opacity: 0; animation: hudFade .6s ease forwards; }
+    @keyframes hudFade { to { opacity: 1; } }
+    .blink { animation: hudBlink 1.6s steps(1) infinite; }
+    @keyframes hudBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: .15; } }
+    .spin { animation: hudSpin 5s linear infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes hudSpin { to { transform: rotate(360deg); } }
+    .pulse { animation: hudPulse 2.2s ease-in-out infinite; }
+    @keyframes hudPulse { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+    .d1 { animation-delay: .15s } .d2 { animation-delay: .35s } .d3 { animation-delay: .55s }
+    .d4 { animation-delay: .75s } .d5 { animation-delay: .95s } .d6 { animation-delay: 1.15s }
+    .d7 { animation-delay: 1.35s } .d8 { animation-delay: 1.55s }
+    @media (prefers-reduced-motion: reduce) {
+      .draw, .rise, .fade, .blink, .spin, .pulse { animation: none; }
+      .draw { stroke-dashoffset: 0; }
+      .rise, .fade { opacity: 1; }
+      .pulse { opacity: .6; }
+    }
+  </style>
+
+      <rect x="0" y="0" width="172" height="76" fill="#0d1117"/>
+      <path d="M 0 75.5 L 168.5 75.5 Q 171.5 75.5 171.5 72.5 L 171.5 0" fill="none" stroke="#3d444d" stroke-width="1"/>
+      <g class="fade">
+    <rect x="12" y="16" width="120" height="44" rx="6" fill="#212830" stroke="#3d444d" stroke-width="1"/>
+    <path d="M 33.52 34 L 38.52 38 L 33.52 42" stroke="#58a6ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M47.52 42.6L49.49 42.6L50.51 39.58L55.3 39.58L56.32 42.6L58.34 42.6L54.24 30.94L51.62 30.94M51.01 38.07L52.37 34.06L52.86 32.5L52.94 32.5L53.44 34.06L54.8 38.07M59.55 42.6L61.31 42.6L61.31 30.66L59.55 30.66M63.3 42.6L65.06 42.6L65.06 30.66L63.3 30.66M70.58 42.6L72.34 42.6L72.34 37.85C72.42 36.47 73.18 35.7 74.67 35.7C74.82 35.7 74.94 35.7 75.06 35.72L75.06 34.02L74.69 34.02C73.58 34.02 72.67 34.58 72.3 35.64L72.24 35.64L72.16 34.12L70.58 34.12M79.84 42.74C81.84 42.74 83.31 41.72 83.62 40.04L81.89 40.04C81.63 40.87 80.93 41.38 79.84 41.38C78.43 41.38 77.54 40.44 77.54 38.71L83.7 38.71C83.89 35.91 82.51 33.98 79.78 33.98C77.33 33.98 75.78 35.7 75.78 38.41C75.78 41.03 77.28 42.74 79.84 42.74M77.54 37.56C77.65 36.17 78.51 35.34 79.76 35.34C81.02 35.34 81.87 36.09 81.94 37.56M85.15 45.34L86.91 45.34L86.91 40.98L86.98 40.98C87.36 42.04 88.37 42.74 89.68 42.74C91.73 42.74 93.06 41.13 93.06 38.36C93.06 35.61 91.73 33.98 89.68 33.98C88.37 33.98 87.36 34.71 86.98 35.78L86.88 35.78L86.82 34.12L85.15 34.12M89.04 41.29C87.7 41.29 86.91 40.17 86.91 38.78L86.91 37.96C86.91 36.57 87.71 35.45 89.09 35.45C90.45 35.45 91.25 36.54 91.25 38.36C91.25 40.2 90.43 41.29 89.04 41.29M98.35 42.74C100.86 42.74 102.42 40.97 102.42 38.36C102.42 35.66 100.78 33.98 98.35 33.98C95.81 33.98 94.26 35.75 94.26 38.38C94.26 41.06 95.9 42.74 98.35 42.74M98.34 41.27C96.93 41.27 96.05 40.25 96.05 38.38C96.05 36.47 96.94 35.43 98.35 35.43C99.74 35.43 100.62 36.47 100.62 38.36C100.62 40.25 99.73 41.27 98.34 41.27M107.01 42.76C109.18 42.76 110.48 41.82 110.48 40.14C110.48 38.46 109.42 37.86 107.47 37.59C105.97 37.38 105.39 37.16 105.39 36.38C105.39 35.67 105.98 35.24 106.94 35.24C107.86 35.24 108.45 35.62 108.54 36.52L110.29 36.52C110.16 34.92 108.94 33.96 106.99 33.96C104.99 33.96 103.66 34.98 103.66 36.55C103.66 38.14 104.7 38.7 106.8 39C108.21 39.21 108.72 39.43 108.72 40.3C108.72 41.05 108.14 41.5 107.06 41.5C106 41.5 105.28 41.08 105.15 40.07L103.42 40.07C103.52 41.74 104.85 42.76 107.01 42.76" fill="#58a6ff"/>
+  </g>
+</svg>

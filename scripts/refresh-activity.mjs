@@ -22,7 +22,8 @@ const graphql = async (query, variables) => {
 
 const path = join(ROOT, "assets", "activity.json");
 const previous = existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : {};
-const result = await collectActivity(graphql, { login, ...activityWindow(), includePrivate });
+const { publicOrganizations } = JSON.parse(readFileSync(join(ROOT, ".github", "activity-sources.json"), "utf8"));
+const result = await collectActivity(graphql, { login, ...activityWindow(), includePrivate, publicOrganizations });
 // A public-only scheduled run must never erase the last authenticated private
 // snapshot. Its own collection date remains visible beside the private totals.
 const snapshot = { ...previous, ...result };

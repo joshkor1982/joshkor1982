@@ -75,7 +75,7 @@ for (const restricted of [5000, 0]) {
       assert.deepEqual(stats.languages, [{ name: "Go", pct: 100 }]);
       assert.doesNotMatch(raw + result.stdout, /private-repository-must-not-be-exported|profile-fixture-only|repository-fixture-only/);
       for (const theme of ["dark", "light"]) {
-        const svg = readFileSync(join(dir, "assets", "hud", `telemetry-${theme}.svg`), "utf8");
+        const svg = readFileSync(join(dir, "assets", "hud", `telemetry-v10-${theme}.svg`), "utf8");
         assert.doesNotMatch(svg, /\bNaN\b|\bInfinity\b|<text\b/);
       }
       // Cached rebuilds must not fetch, change the counters or manufacture a new timestamp.
