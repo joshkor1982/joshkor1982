@@ -1,13 +1,12 @@
 {
   "privateContributions": 1856,
   "repos": 28,
-  "commits": 251,
-  "pullRequests": 137,
+  "commits": 257,
+  "pullRequests": 140,
   "reviews": 55,
   "issues": 48,
-  "yearTotal": 2353,
+  "yearTotal": 2362,
   "weeks": [
-    0,
     0,
     0,
     2,
@@ -32,7 +31,8 @@
     14,
     152,
     136,
-    45
+    51,
+    3
   ],
   "languages": [
     {
@@ -60,5 +60,5 @@
       "pct": 4
     }
   ],
-  "refreshed": "2026-12-19"
+  "refreshed": "2026-12-20"
 }
